@@ -7,7 +7,7 @@ server.listen(0, async () => {
   try {
     const reg = async (role, n) => (await call('POST', '/register', { name: n, email: n + '@t.cm', password: 'secret1', role, quartier: role === 'vendeur' ? 'Bonanjo' : 'Akwa' })).j;
     const v = await reg('vendeur', 'vend'), a = await reg('acheteur', 'ach'), l = await reg('livreur', 'liv');
-    const adm = (await call('POST', '/login', { email: 'admin@douala.cm', password: 'admin123' })).j;
+    const adm = (await call('POST', '/login', { email: 'admin@deliver-a.cm', password: 'admin123' })).j;
     const p = (await call('POST', '/products', { name: 'Riz 5kg', price: 4500, stock: 10 }, v.token)).j;
     assert.equal((await call('POST', '/products', { name: 'x', price: 1, stock: 1 }, a.token)).s, 403);
     const o = (await call('POST', '/orders', { items: [{ productId: p.id, qty: 2 }], quartier: 'Deido', payMethod: 'mtn_momo' }, a.token)).j[0];

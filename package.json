@@ -1,7 +1,7 @@
 {
-  "name": "douala-delivery",
+  "name": "deliver-a",
   "version": "0.1.0",
-  "description": "DOUALA DELIVERY - plateforme de livraison (MVP)",
+  "description": "Deliver-A - plateforme de livraison (MVP)",
   "scripts": { "start": "node server.js", "test": "node test.js" },
   "engines": { "node": ">=18" }
 }

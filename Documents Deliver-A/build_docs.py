@@ -14,7 +14,7 @@ def new(title, subtitle):
     for n in ("Heading 1", "Heading 2"):
         d.styles[n].font.color.rgb = GREEN
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("DOUALA DELIVERY"); r.bold = True; r.font.size = Pt(14); r.font.color.rgb = GREEN
+    r = p.add_run("Deliver-A"); r.bold = True; r.font.size = Pt(14); r.font.color.rgb = GREEN
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = p.add_run(title); r.bold = True; r.font.size = Pt(24)
     p = d.add_paragraph(subtitle); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -46,7 +46,7 @@ def save(d, name):
 ASSUME = ("p", "Les points marqués « À CONFIRMER » sont des hypothèses de travail. Aucun chiffre financier n'est inventé : les montants sont laissés à renseigner par le porteur du projet.")
 
 # ============ 1. DOCUMENT VISION ============
-d = new("Document de vision", "Pourquoi DOUALA DELIVERY existe et où il va")
+d = new("Document de vision", "Pourquoi Deliver-A existe et où il va")
 build(d, [
  ("h1", "1. Énoncé du problème"),
  ("p", "À Douala, acheter un produit courant coûte du temps et de l'énergie. Le plan de projet initial identifie quatre difficultés :"),
@@ -55,9 +55,9 @@ build(d, [
         "Manque de temps pour les acheteurs actifs.",
         "Imprévus : retards, ruptures, produits indisponibles découverts sur place."]),
  ("h1", "2. Vision"),
- ("p", "Faire de DOUALA DELIVERY la façon la plus simple et la plus fiable d'acheter auprès des commerçants de Douala et de se faire livrer dans un délai maximum annoncé, avec paiement en ligne et suivi du livreur."),
+ ("p", "Faire de Deliver-A la façon la plus simple et la plus fiable d'acheter auprès des commerçants de Douala et de se faire livrer dans un délai maximum annoncé, avec paiement en ligne et suivi du livreur."),
  ("h1", "3. Proposition de valeur"),
- ("t", [["Pour", "Ce que DOUALA DELIVERY apporte"],
+ ("t", [["Pour", "Ce que Deliver-A apporte"],
    ["Acheteur", "Commander et payer en ligne sans se déplacer ni faire la queue ; suivre la position du livreur ; délai maximum annoncé."],
    ["Vendeur (particulier, détaillant, supermarché)", "Nouveaux clients, vitrine en ligne, gestion de ses produits et prix, suivi de ses encaissements, sans gérer la livraison."],
    ["Livreur", "Courses régulières, revenus identifiables, itinéraires clairs, suivi de ses gains."],
@@ -101,7 +101,7 @@ d = new("Charte du projet", "Autorisation, périmètre, gouvernance et engagemen
 build(d, [
  ("h1", "1. Identification"),
  ("t", [["Élément", "Valeur"],
-   ["Nom du projet", "DOUALA DELIVERY"],
+   ["Nom du projet", "Deliver-A"],
    ["Objectif général", "Mettre en service une plateforme de livraison à Douala reliant vendeurs, acheteurs et livreurs, avec paiement en ligne et suivi de position."],
    ["Sponsor / propriétaire", "À CONFIRMER (nom et fonction)"],
    ["Chef de projet", "À CONFIRMER"],
@@ -163,7 +163,7 @@ save(d, "02_Charte_du_projet.docx")
 d = new("Cahier des charges", "Besoins fonctionnels et non fonctionnels")
 build(d, [
  ("h1", "1. Contexte et objet"),
- ("p", "Ce cahier des charges décrit ce que doit faire la plateforme DOUALA DELIVERY. Il découle du plan de projet de livraison : difficultés (circulation, files d'attente, manque de temps, imprévus), solutions (livraison dans un délai maximum, commande et règlement en ligne, vérification de la position du livreur) et rôles (vendeur, acheteur, livreur, propriétaire)."),
+ ("p", "Ce cahier des charges décrit ce que doit faire la plateforme Deliver-A. Il découle du plan de projet de livraison : difficultés (circulation, files d'attente, manque de temps, imprévus), solutions (livraison dans un délai maximum, commande et règlement en ligne, vérification de la position du livreur) et rôles (vendeur, acheteur, livreur, propriétaire)."),
  ("h1", "2. Acteurs"),
  ("t", [["Acteur", "Capacités principales"],
    ["Vendeur", "Connexion ; positionnement des produits et des prix ; validation des achats ; mise à disposition des produits."],
@@ -250,7 +250,7 @@ save(d, "03_Cahier_des_charges.docx")
 d = new("Document technique", "Architecture, données, API, sécurité et exploitation")
 build(d, [
  ("h1", "1. Objet"),
- ("p", "Ce document décrit l'architecture cible de DOUALA DELIVERY et la distingue du prototype existant. Les choix indiqués sont des recommandations argumentées ; ils sont à valider par l'équipe technique."),
+ ("p", "Ce document décrit l'architecture cible de Deliver-A et la distingue du prototype existant. Les choix indiqués sont des recommandations argumentées ; ils sont à valider par l'équipe technique."),
  ("h1", "2. État actuel : prototype"),
  ("b", ["Serveur Node.js sans dépendance (server.js), interface web en une page (public/index.html).",
         "Stockage dans un fichier JSON ; mots de passe hachés (scrypt) ; sessions en jeton.",

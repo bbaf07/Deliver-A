@@ -1,4 +1,4 @@
-// DOUALA DELIVERY - serveur MVP (Node >= 18, aucune dépendance)
+// Deliver-A - serveur MVP (Node >= 18, aucune dépendance)
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const DB_FILE = process.env.DB_FILE || path.join(__dirname, 'data.json');
@@ -16,7 +16,7 @@ const hash = (pw, salt = crypto.randomBytes(8).toString('hex')) => salt + ':' + 
 const checkPw = (pw, h) => { const s = h.split(':')[0]; return crypto.timingSafeEqual(Buffer.from(hash(pw, s)), Buffer.from(h)); };
 const pub = u => ({ id: u.id, name: u.name, email: u.email, role: u.role, phone: u.phone, quartier: u.quartier });
 if (!db.users.some(u => u.role === 'proprietaire')) {
-  db.users.push({ id: id('u'), name: 'Propriétaire', email: 'admin@douala.cm', role: 'proprietaire', phone: '', quartier: 'Akwa', pw: hash(process.env.ADMIN_PASSWORD || 'admin123') });
+  db.users.push({ id: id('u'), name: 'Propriétaire', email: 'admin@deliver-a.cm', role: 'proprietaire', phone: '', quartier: 'Akwa', pw: hash(process.env.ADMIN_PASSWORD || 'admin123') });
   save();
 }
 
@@ -149,5 +149,5 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
   } catch (e) { send(res, e.code || 500, { error: e.code ? e.message : 'Erreur serveur' }); if (!e.code) console.error(e); }
 });
-if (require.main === module) server.listen(PORT, () => console.log(`DOUALA DELIVERY sur http://localhost:${PORT}  (propriétaire : admin@douala.cm)`));
+if (require.main === module) server.listen(PORT, () => console.log(`Deliver-A sur http://localhost:${PORT}  (propriétaire : admin@deliver-a.cm)`));
 module.exports = server;
