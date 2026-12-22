@@ -98,8 +98,16 @@ car le prestataire n'envoie pas de jeton) et **vérifie la signature du prestata
 de passer le paiement à « payé » et la commande à `en_attente`. Une référence unique par
 tentative garantit l'idempotence. Rapprochement quotidien avec le relevé du prestataire.
 
-**Paiement à la livraison :** autorisé sous un plafond (valeur à fixer) ; le livreur
-enregistre l'encaissement des espèces (`cash_collections`) à la remise, avec le code de remise.
+**Paiement à la livraison (décision du 22 décembre 2026) :** les livreurs **encaissent eux-mêmes
+les espèces** puis les reversent. Autorisé sous un plafond (valeur à fixer). À la remise, le livreur
+saisit le code de remise puis confirme le montant reçu (`cash_collections`, état `a_reverser`).
+Le solde d'espèces non reversées de chaque livreur est calculé et visible du propriétaire.
+**Reversement :** le livreur remet les espèces (au bureau ou par mobile money, *à décider*) ;
+le propriétaire marque la collecte `reversee`. Un **plafond d'espèces détenues par livreur**
+bloque la prise de nouvelles courses en espèces au-delà (valeur à fixer). La part du vendeur
+(prix moins commission) est versée après le reversement des espèces de cette commande.
+*Risque principal : vol ou retard de reversement. D'où le plafond, le solde visible, la date
+limite de reversement et l'écart signalé dans le tableau de bord.*
 
 **Remise :** code à 4 chiffres affiché à l'acheteur et exigé du livreur.
 **Annulation par refus :** remboursement automatique, stock restitué.
@@ -144,5 +152,6 @@ Douala), valeurs de zone, délai, frais et plafond d'espèces, design visuel fin
 
 ## 14. Questions encore ouvertes pour le propriétaire
 
-1. Les livreurs encaissent-ils les espèces eux-mêmes, puis les reversent-ils ?
+1. ~~Espèces encaissées par les livreurs ?~~ **Oui** (22 décembre 2026). Reste à décider :
+   lieu et délai du reversement, plafond d'espèces détenues, caution éventuelle du livreur.
 2. Connexion par SMS dès le pilote (coût par SMS) ou email et mot de passe d'abord ?
