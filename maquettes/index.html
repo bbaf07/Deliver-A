@@ -169,7 +169,7 @@ th{color:var(--ardoise);font-weight:600;font-size:13px}
 .mini{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:8px;font-weight:700;font-size:12.5px;background:var(--nuit);color:#fff}
 .mini.g{background:transparent;color:var(--nuit);box-shadow:inset 0 0 0 1.5px var(--nuit)}
 .mini.n{background:transparent;color:var(--alerte);box-shadow:inset 0 0 0 1.5px var(--alerte)}
-.edit{border-bottom:1.5px dashed var(--ardoise);padding-bottom:1px}
+.edit{border-bottom:1.5px dashed var(--ardoise);padding-bottom:1px;white-space:nowrap}.dk td,.dk th{white-space:nowrap}.dk td:nth-child(2){white-space:normal}
 
 /* ---------- règles ---------- */
 .sws{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 28px}
@@ -179,6 +179,69 @@ th{color:var(--ardoise);font-weight:600;font-size:13px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px;margin-top:8px}
 .rules h4{margin:0 0 4px;font-size:16px}.rules p{margin:0;color:var(--ardoise);font-size:14px}
 .specimen{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:44px 0 6px}
+
+/* ---------- thème : le bleu nuit domine dans l'application ---------- */
+.ph,.dk{--papier:#18234A;--brume:#222F5C;--trait:#2A3769;--ardoise:#9DA9CE;color:#fff}
+.ph{background:var(--nuit)}
+.dk{background:var(--nuit)}
+:is(.ph,.dk) .ab{border-bottom:1px solid var(--trait)}
+:is(.ph,.dk) .m b,:is(.ph,.dk) .lbl+*{color:inherit}
+:is(.ph,.dk) .in{color:#fff;border-color:var(--trait)}
+:is(.ph,.dk) .in.ph1{color:var(--ardoise)}
+:is(.ph,.dk) .btn{background:var(--lime);color:var(--nuit)}
+:is(.ph,.dk) .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #5B6BA8}
+:is(.ph,.dk) .btn.no{background:transparent;color:#FF8A78;box-shadow:inset 0 0 0 1.5px #FF8A78}
+:is(.ph,.dk) .btn.off{background:var(--trait);color:var(--ardoise)}
+:is(.ph,.dk) .add{background:var(--lime);color:var(--nuit)}
+:is(.ph,.dk) .sw{background:#3A4A86}
+:is(.ph,.dk) .sw:after{background:#fff}
+:is(.ph,.dk) .sw.on{background:var(--lime)}
+:is(.ph,.dk) .sw.on:after{background:var(--nuit)}
+:is(.ph,.dk) .tb{background:#0A1126;border-top:1px solid var(--trait)}
+:is(.ph,.dk) .tb .on{color:#fff}
+:is(.ph,.dk) .tabs2 .on{color:#fff}
+:is(.ph,.dk) .seg{background:var(--papier);border-color:var(--trait)}
+:is(.ph,.dk) .seg .on{background:var(--lime);color:var(--nuit)}
+:is(.ph,.dk) .guar{background:var(--papier);box-shadow:inset 0 0 0 1px var(--trait)}
+:is(.ph,.dk) .pay{border-color:var(--trait)}
+:is(.ph,.dk) .pay.on{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+:is(.ph,.dk) .pay.on .rd{border-color:var(--lime)}
+:is(.ph,.dk) .pay .lg{background:var(--brume);color:#fff}
+:is(.ph,.dk) .sum .tot{border-top-color:#fff}
+:is(.ph,.dk) .tile{background:#222F5C;color:rgba(255,255,255,.22)}
+:is(.ph,.dk) .tile.b{background:#1C3A5C}:is(.ph,.dk) .tile.c{background:#3A3252}:is(.ph,.dk) .tile.d{background:#2C2E63}
+:is(.ph,.dk) .chip{background:var(--trait);color:#C9D1EA}
+:is(.ph,.dk) .chip.ok{background:rgba(0,230,114,.16);color:#58F2A0}
+:is(.ph,.dk) .chip.cash{background:rgba(255,164,58,.17);color:#FFB45A}
+:is(.ph,.dk) .chip.late{background:rgba(255,107,87,.18);color:#FF8A78}
+:is(.ph,.dk) .chip.nuit{background:var(--piste);color:#fff}
+:is(.ph,.dk) .hero{background:var(--nuit2)}
+:is(.ph,.dk) .tchip{background:var(--nuit2);box-shadow:inset 0 0 0 1px var(--trait)}
+:is(.ph,.dk) .steps{background:var(--nuit)}
+:is(.ph,.dk) .code b{background:var(--papier);border-color:var(--lime);color:#fff}
+:is(.ph,.dk) .person{background:var(--papier)}
+:is(.ph,.dk) .av{background:var(--piste)}
+:is(.ph,.dk) .rnd{background:var(--piste)}
+:is(.ph,.dk) .cashbox{background:rgba(255,164,58,.14);color:#FFD7A0}
+:is(.ph,.dk) .cashbox b{color:#fff}
+:is(.ph,.dk) .bar{background:var(--piste)}
+:is(.ph,.dk) .bar i{background:#FFA43A}
+:is(.ph,.dk) .alert{background:rgba(255,107,87,.14);color:#FFC2B8}
+:is(.ph,.dk) .alert b{color:#fff}
+:is(.ph,.dk) .map{border-color:var(--trait)}
+:is(.ph,.dk) .edit{border-bottom-color:#7683B3}
+.dk .sd{background:#080E20}
+.dk .sd .it.on{background:var(--nuit2)}
+.dk .mn{background:var(--nuit)}
+.dk .kp,.dk .pn{background:var(--papier)}
+.dk table{background:transparent}
+.dk .bars i{background:var(--lime)}
+.dk .bars i.l{background:#FF6B57}
+.dk .kp .lt b{color:#FF8A78}
+.dk .mini{background:var(--lime);color:var(--nuit)}
+.dk .mini.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #5B6BA8}
+.dk .mini.n{background:transparent;color:#FF8A78;box-shadow:inset 0 0 0 1.5px #FF8A78}
+.dk .mn .sub{color:var(--ardoise)}
 @media (max-width:700px){.top{padding:0 14px;gap:12px}main{padding:0 14px 60px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -216,7 +279,7 @@ th{color:var(--ardoise);font-weight:600;font-size:13px}
 <main>
 
 <div class="intro"><h1>Maquettes de Deliver-A</h1>
-<p>Dix-sept écrans pour quatre rôles. Le fil rouge visuel est le délai garanti : un anneau vert vif sur bleu nuit montre le temps restant partout où il compte.</p></div>
+<p>Dix-sept écrans pour quatre rôles. Le fil rouge visuel est le délai garanti : un anneau vert vif sur fond bleu nuit montre le temps restant partout où il compte.</p></div>
 
 <section id="parcours" style="padding-top:24px"><h2>Parcours d'une commande</h2><p class="lead">Du choix de l'acheteur à la livraison, avec l'écran de chaque rôle.</p>
 <ol class="flow"><li>L'acheteur choisit et paie <small>&nbsp;A1, A2</small></li><li>Le vendeur valide et prépare <small>&nbsp;V1</small></li><li>Le livreur prend la course <small>&nbsp;L1</small></li><li>Le livreur livre et encaisse <small>&nbsp;L2</small></li><li>L'acheteur suit en direct <small>&nbsp;A3</small></li><li>Le propriétaire contrôle <small>&nbsp;P1, P5</small></li></ol>
@@ -227,7 +290,7 @@ th{color:var(--ardoise);font-weight:600;font-size:13px}
 <figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
 <div class="bd" style="padding:0;background:var(--nuit);color:#fff;display:flex;flex-direction:column">
 <div style="padding:54px 24px 24px"><img src="img/logo.png" alt="" width="64" height="64" style="border-radius:16px;display:block;margin-bottom:22px"><div style="font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05">Votre commande, livrée dans le délai annoncé.</div></div>
-<div style="background:var(--brume);color:var(--nuit);flex:1;border-radius:26px 26px 0 0;padding:22px 20px">
+<div style="background:var(--nuit2);color:#fff;flex:1;border-radius:26px 26px 0 0;padding:22px 20px">
 <div class="lbl" style="margin-top:0">E-mail</div><div class="in">marie.ngono@exemple.cm</div>
 <div class="lbl">Mot de passe</div><div class="in"><span>••••••••</span><span class="sp"></span><svg class="i s"><use href="#eye"/></svg></div>
 <div class="btn" style="margin-top:18px">Se connecter</div>
@@ -440,16 +503,16 @@ th{color:var(--ardoise);font-weight:600;font-size:13px}
 
 <section id="regles"><h2>Charte</h2><p class="lead">Les choix visuels de cette version. Ils sont provisoires, sauf le logo et ses deux couleurs.</p>
 <div class="sws">
-<div><i style="background:#0C142B"></i><b>Nuit</b><span>#0C142B, barres, boutons, texte</span></div>
-<div><i style="background:#00E672"></i><b>Vert vif</b><span>#00E672, temps, onglet actif</span></div>
-<div><i style="background:#EEF1F8"></i><b>Brume</b><span>#EEF1F8, fond des écrans</span></div>
+<div><i style="background:#0C142B"></i><b>Nuit</b><span>#0C142B, fond de tous les écrans</span></div>
+<div><i style="background:#00E672"></i><b>Vert vif</b><span>#00E672, action, temps, onglet actif</span></div>
+<div><i style="background:#18234A"></i><b>Nuit 2</b><span>#18234A, surfaces dans l'application</span></div>
 <div><i style="background:#5B6685"></i><b>Ardoise</b><span>#5B6685, texte secondaire</span></div>
 <div><i style="background:#B85F00"></i><b>Braise</b><span>#B85F00, espèces, attention</span></div>
 <div><i style="background:#C8321D"></i><b>Alerte</b><span>#C8321D, retards, refus</span></div></div>
 <div class="specimen">Bricolage Grotesque</div><div class="m" style="margin-bottom:28px">Une seule famille, graisses 500 à 800. Chiffres de largeur fixe pour les montants.</div>
 <div class="rules">
-<div><h4>Le vert vif signifie le temps</h4><p>Anneau du délai, étape atteinte, onglet actif. Jamais en décoration, jamais sur fond clair : le contraste y est trop faible.</p></div>
-<div><h4>Des lignes, peu de cartes</h4><p>Les listes se lisent en lignes séparées par un filet. Une carte colorée est réservée à une information qui demande une action : espèces, alerte.</p></div>
+<div><h4>Le bleu nuit domine</h4><p>Tous les écrans de l'application sont bleu nuit, avec des surfaces bleu plus clair. Le vert vif guide l'œil : action principale, anneau du délai, onglet actif. Il n'est utilisé que sur fond sombre.</p></div>
+<div><h4>Des lignes, peu de cartes</h4><p>Les listes se lisent en lignes séparées par un filet. Une surface colorée est réservée à une information qui demande une action : espèces, alerte.</p></div>
 <div><h4>Mobile d'abord, connexion faible</h4><p>Pages légères, photos réduites, boutons d'au moins 44 px, aucune information portée par la couleur seule.</p></div>
 <div><h4>Français, FCFA</h4><p>Montants entiers avec espace comme séparateur. Quartiers de Douala et repères d'adresse locaux. Phrases en minuscules, verbes simples.</p></div></div>
 <div class="note">À valider avec des vendeurs et des livreurs de Douala avant le développement : ordre des étapes de commande, code de remise, rythme des reversements.</div></section>
@@ -459,12 +522,12 @@ function ring(e){var m=+e.dataset.min,M=+e.dataset.max,s=+e.dataset.size||96,w=M
  e.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'"><circle cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke="#2A3769" stroke-width="'+w+'"/><circle cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke="#00E672" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'" transform="rotate(-90 '+s/2+' '+s/2+')"/></svg><div class="v"><b'+(s<100?' style="font-size:'+Math.round(s/3.2)+'px"':'')+'>'+m+'</b>'+(u?'<span>'+u+'</span>':'')+'</div>';}
 document.querySelectorAll('.ring').forEach(ring);
 function map(id,c){var e=document.getElementById(id);
- e.innerHTML='<rect width="300" height="150" fill="#E9EDF7"/><path d="M215 0 C240 40 232 90 262 150 L300 150 L300 0Z" fill="#CFE0F3"/>'
- +'<path d="M0 108 L300 84 M0 44 L300 62 M70 0 L96 150 M176 0 L158 150" stroke="#fff" stroke-width="9" fill="none"/>'
- +'<path d="M46 112 Q120 90 178 70 T238 36" stroke="#0C142B" stroke-width="4" fill="none" stroke-linecap="round"/>'
- +'<rect x="38" y="104" width="16" height="16" rx="4" fill="#B85F00"/><text x="22" y="138" font-size="10" font-weight="600" fill="#0C142B">Vendeur</text>'
- +'<circle cx="238" cy="36" r="8" fill="#C8321D"/><text x="196" y="24" font-size="10" font-weight="600" fill="#0C142B">Destination</text>'
- +'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="#0C142B" stroke="#00E672" stroke-width="3.5"/>';}
+ e.innerHTML='<rect width="300" height="150" fill="#121C3F"/><path d="M215 0 C240 40 232 90 262 150 L300 150 L300 0Z" fill="#1B3566"/>'
+ +'<path d="M0 108 L300 84 M0 44 L300 62 M70 0 L96 150 M176 0 L158 150" stroke="#26346B" stroke-width="9" fill="none"/>'
+ +'<path d="M46 112 Q120 90 178 70 T238 36" stroke="#00E672" stroke-width="4" fill="none" stroke-linecap="round"/>'
+ +'<rect x="38" y="104" width="16" height="16" rx="4" fill="#FFA43A"/><text x="22" y="138" font-size="10" font-weight="600" fill="#fff">Vendeur</text>'
+ +'<circle cx="238" cy="36" r="8" fill="#FF6B57"/><text x="196" y="24" font-size="10" font-weight="600" fill="#fff">Destination</text>'
+ +'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="#fff" stroke="#00E672" stroke-width="3.5"/>';}
 map('map-a3',[142,84]);map('map-l2',[130,88]);
 </script>
 </body>
