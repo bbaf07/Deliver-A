@@ -2,230 +2,429 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deliver-A — Maquettes (phase 1)</title>
 <link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0c142b;--navy:#0c142b;--lime:#00e672;--g2:#e4e8f6;--o:#f08a00;--o2:#fff3df;--r:#c0392b;--r2:#fdecea;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#eef1fa}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:#dfe5f4}
-.top{background:var(--navy);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:5}
-.top h1{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px}.top h1 img{width:34px;height:34px}.top a:hover{border-color:var(--lime)}.top nav{display:flex;gap:6px;flex-wrap:wrap}
-.top a{color:#fff;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;font-size:14px}
-.top a:hover{background:rgba(255,255,255,.18)}
-main{max-width:1180px;margin:0 auto;padding:20px}
-section{margin-bottom:40px;scroll-margin-top:90px}
-section>h2{font-size:22px;margin:0 0 4px}section>p.lead{margin:0 0 16px;color:var(--m)}
-.row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
-figure{margin:0}figcaption{font-size:13px;color:var(--m);margin-top:8px;max-width:340px}figcaption b{color:var(--t)}
-/* téléphone */
-.phone{width:340px;height:680px;background:#fff;border-radius:28px;border:8px solid #1d2733;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.desk{width:720px;height:460px;background:#fff;border-radius:10px;border:2px solid #1d2733;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,.14)}
-.bar{background:var(--navy);border-bottom:3px solid var(--lime);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;font-weight:600}
-.bar small{font-weight:400;opacity:.85}.sp{flex:1}
-.body{flex:1;overflow:hidden;padding:12px;background:var(--bg)}
-.tabs{display:flex;border-top:1px solid var(--b);background:#fff}
-.tabs div{flex:1;text-align:center;padding:8px 2px;font-size:11px;color:var(--m)}.tabs div.on{color:var(--g);font-weight:700;box-shadow:inset 0 3px 0 var(--lime)}
-.tabs div i{display:block;font-style:normal;font-size:18px}
-.card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px}
-.card h4{margin:0 0 2px;font-size:14px}.m{color:var(--m);font-size:12px}
-.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:var(--g2);color:var(--g)}
-.tag.o{background:var(--o2);color:#a35f00}.tag.r{background:var(--r2);color:var(--r)}
-.btn{display:block;text-align:center;background:var(--g);color:#fff;border-bottom:3px solid var(--lime);border-radius:8px;padding:10px;font-weight:600;font-size:14px}
-.btn.s{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.o{background:var(--o)}.btn.r{background:var(--r)}
-.btns{display:flex;gap:6px}.btns .btn{flex:1}
-.in{border:1px solid var(--b);background:#fff;border-radius:8px;padding:9px;color:var(--m);font-size:13px;margin-bottom:8px}
-.l{font-size:12px;color:var(--m);margin:6px 0 2px}
-.line{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.line.t{font-weight:700;border-top:1px solid var(--b);margin-top:4px;padding-top:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prod{background:#fff;border:1px solid var(--b);border-radius:10px;padding:8px}
-.ph{height:64px;border-radius:6px;background:linear-gradient(135deg,#d9efe3,#f4e2c4);margin-bottom:6px}
-.stat{background:#fff;border:1px solid var(--b);border-radius:8px;padding:8px}.stat b{display:block;font-size:20px}
-.steps{display:flex;justify-content:space-between;margin:8px 0;font-size:10px;color:var(--m)}.steps span{flex:1;text-align:center}
-.steps span:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--b);margin:0 auto 3px}.steps .d:before{background:var(--lime);box-shadow:0 0 0 2px var(--navy)}
-svg.map{width:100%;height:190px;background:#e3e9f6;border:1px solid var(--b);border-radius:8px;display:block}
-.eta{background:var(--g2);color:var(--g);border-radius:8px;padding:8px;font-weight:600;text-align:center;margin-bottom:8px}
-.dtab{display:flex;gap:0;border-bottom:1px solid var(--b);padding:0 12px;background:#fff}.dtab div{padding:8px 12px;font-size:13px;color:var(--m)}.dtab div.on{color:var(--g);border-bottom:3px solid var(--lime);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--b)}th{color:var(--m);font-weight:600}
-.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.flow span{background:#fff;border:1px solid var(--b);border-radius:8px;padding:6px 10px}.flow i{font-style:normal;color:var(--m)}
-.note{background:var(--o2);border-left:4px solid var(--o);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:14px}
+:root{--nuit:#0C142B;--nuit2:#18234A;--piste:#2A3769;--lime:#00E672;--brume:#EEF1F8;--toile:#F7F8FC;--papier:#fff;--ardoise:#5B6685;--trait:#DCE1EE;--braise:#B85F00;--braise-bg:#FFF0DA;--alerte:#C8321D;--alerte-bg:#FDEAE6;--ok:#087443;--ok-bg:#DDF6E8;--r:var(--alerte);--r2:var(--alerte-bg);--g:var(--nuit);--g2:var(--brume);--o:var(--braise);--o2:var(--braise-bg);--b:var(--trait);--m:var(--ardoise)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--toile);color:var(--nuit);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:inherit}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px}
+
+/* ---------- page ---------- */
+.top{position:sticky;top:0;z-index:5;background:var(--papier);border-bottom:1px solid var(--trait);display:flex;align-items:center;gap:28px;padding:0 32px;height:58px}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.top .brand img{width:30px;height:30px;border-radius:8px}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{text-decoration:none;color:var(--ardoise);font-weight:500;font-size:14px;padding:19px 12px 17px;border-bottom:3px solid transparent;white-space:nowrap}
+.top nav a:hover{color:var(--nuit);border-bottom-color:var(--lime)}
+main{max-width:1280px;margin:0 auto;padding:0 32px 80px}
+.intro{padding:56px 0 24px;max-width:760px}
+.intro h1{font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.intro p{font-size:18px;color:var(--ardoise);margin:0;max-width:60ch}
+section{padding-top:64px}
+section>h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+section>.lead{color:var(--ardoise);font-size:16px;margin:0 0 28px;max-width:70ch}
+.screens{display:flex;flex-wrap:wrap;gap:36px 32px;align-items:flex-start}
+figure{margin:0}
+figcaption{margin-top:14px;max-width:332px;font-size:13.5px;color:var(--ardoise);line-height:1.45}
+figcaption b{color:var(--nuit);display:block;font-size:15px;margin-bottom:2px}
+figure.wide figcaption{max-width:720px}
+.flow{display:flex;flex-wrap:wrap;gap:0;margin:0 0 20px;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;display:flex;align-items:center;gap:10px;padding:10px 22px 10px 0;font-size:14px;font-weight:500}
+.flow li:before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--nuit);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.flow small{color:var(--ardoise);font-weight:400}
+.note{border-left:4px solid var(--braise);background:var(--braise-bg);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;max-width:80ch;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--papier)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{color:var(--ardoise);font-weight:600;font-size:13px}
+#etude table{border:1px solid var(--trait);border-radius:12px;overflow:hidden}
+
+/* ---------- téléphone ---------- */
+.ph{width:332px;height:676px;border-radius:40px;background:var(--brume);border:7px solid var(--nuit);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 18px 40px -18px rgba(12,20,43,.45)}
+.sb{height:28px;background:var(--nuit);color:#fff;font-size:11.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;padding:0 24px 0 26px;flex:none}
+.sb i{display:flex;gap:4px;align-items:center}
+.sb i b{display:block;width:3px;background:#fff;border-radius:1px}
+.ab{background:var(--nuit);color:#fff;padding:6px 16px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em;flex:none}
+.ab .sp{flex:1}
+.ab small{font-size:12.5px;font-weight:500;color:#C9D1EA}
+.ab .badge{position:relative}
+.ab .badge:after{content:attr(data-n);position:absolute;top:-6px;right:-8px;min-width:16px;height:16px;border-radius:8px;background:var(--lime);color:var(--nuit);font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.bd{flex:1;overflow:hidden;padding:16px 16px 0}
+.tb{display:flex;background:var(--papier);border-top:1px solid var(--trait);height:60px;flex:none}
+.tb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ardoise);position:relative;font-weight:500}
+.tb .on{color:var(--nuit);font-weight:700}
+.tb .on:before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;background:var(--lime);border-radius:0 0 3px 3px}
+.h{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 4px}
+.m{color:var(--ardoise);font-size:13px}
+.m b{color:var(--nuit)}
+.lbl{font-size:12.5px;font-weight:600;color:var(--ardoise);margin:12px 0 5px}
+.in{height:46px;background:var(--papier);border:1.5px solid var(--trait);border-radius:10px;display:flex;align-items:center;padding:0 12px;gap:8px;font-size:15px}
+.in.ph1{color:#8A93AD}
+.in .sp{flex:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:var(--nuit);color:#fff;font-weight:700;font-size:15px;letter-spacing:-.005em}
+.btn.sm{height:38px;font-size:13.5px;border-radius:10px;padding:0 14px}
+.btn.ghost{background:transparent;color:var(--nuit);box-shadow:inset 0 0 0 1.5px var(--nuit)}
+.btn.no{background:transparent;color:var(--alerte);box-shadow:inset 0 0 0 1.5px var(--alerte)}
+.btn.off{background:var(--trait);color:#7C86A3}
+.btns{display:flex;gap:10px}.btns .btn{flex:1}
+.ln{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait)}
+.ln:last-child{border-bottom:0}
+.ln .g{flex:1;min-width:0}
+.ln .t{font-weight:600;font-size:14.5px;line-height:1.25}
+.ln .a{font-weight:700;white-space:nowrap}
+.sum .ln{padding:5px 0;border:0}
+.sum .tot{border-top:2px solid var(--nuit);margin-top:4px;padding-top:10px;font-size:17px;font-weight:800}
+.chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:11.5px;font-weight:700;background:var(--brume);color:var(--ardoise);white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.cash{background:var(--braise-bg);color:var(--braise)}.chip.late{background:var(--alerte-bg);color:var(--alerte)}.chip.nuit{background:var(--nuit);color:#fff}
+.sw{width:40px;height:24px;border-radius:12px;background:var(--trait);position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.on{background:var(--nuit)}.sw.on:after{left:19px;background:var(--lime)}
+.tabs2{display:flex;gap:18px;border-bottom:1px solid var(--trait);margin:-4px -16px 8px;padding:0 16px}
+.tabs2 div{padding:6px 0 10px;font-size:14px;font-weight:500;color:var(--ardoise);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs2 .on{color:var(--nuit);font-weight:700;border-bottom-color:var(--lime)}
+.seg{display:flex;background:var(--papier);border:1.5px solid var(--trait);border-radius:11px;padding:3px;gap:3px}
+.seg div{flex:1;text-align:center;padding:9px 0;border-radius:8px;font-weight:600;font-size:14px;color:var(--ardoise)}
+.seg .on{background:var(--nuit);color:#fff}
+.tile{width:100%;aspect-ratio:1.9;border-radius:12px;display:grid;place-items:center;font-size:34px;font-weight:800;color:rgba(12,20,43,.16);background:#E4E9F6}
+.tile.b{background:#E1F1EA}.tile.c{background:#F6EBDD}.tile.d{background:#ECE6F4}
+.tile.sm{width:46px;aspect-ratio:1;font-size:20px;border-radius:10px;flex:none}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.prod .nm{font-weight:700;font-size:14.5px;margin-top:6px;line-height:1.2}
+.prod .pr{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-weight:800}
+.add{width:30px;height:30px;border-radius:9px;background:var(--nuit);color:#fff;display:grid;place-items:center}
+.prod .out{opacity:.5}
+.guar{display:flex;align-items:center;gap:10px;background:var(--nuit);color:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.guar svg{color:var(--lime)}
+.pay{display:flex;align-items:center;gap:12px;padding:7px 10px;border:1.5px solid var(--trait);border-radius:12px;background:var(--papier);margin-bottom:6px}
+.pay.on{border-color:var(--nuit);box-shadow:inset 0 0 0 1px var(--nuit)}
+.pay .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--trait);margin-left:auto;flex:none}
+.pay.on .rd{border:6px solid var(--nuit)}
+.pay .lg{width:32px;height:32px;border-radius:9px;background:var(--brume);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.pay .t{font-weight:700;font-size:14.5px;line-height:1.2}
+.hero{background:var(--nuit);color:#fff;margin:-16px -16px 14px;padding:4px 16px 18px;display:flex;align-items:center;gap:18px}
+.hero .big{font-size:15px;font-weight:600;line-height:1.3}
+.hero .big small{display:block;font-size:12.5px;font-weight:500;color:#C9D1EA;margin-top:4px}
+.ring{position:relative;flex:none;display:grid;place-items:center}
+.ring svg{display:block}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1}
+.ring .v b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.ring .v span{font-size:11px;color:#C9D1EA;margin-top:2px}
+.ring.sm .v b{font-size:15px}.ring.sm .v span{display:none}
+.tchip{width:46px;height:46px;border-radius:12px;background:var(--nuit);display:grid;place-items:center;flex:none}
+.steps{display:flex;gap:4px;margin:0 -16px 14px;padding:0 16px;background:var(--nuit);margin-top:-14px;padding-bottom:14px}
+.steps div{flex:1;font-size:10.5px;color:#8E9AC0;text-align:center;font-weight:500}
+.steps div:before{content:"";display:block;height:4px;border-radius:2px;background:var(--piste);margin-bottom:6px}
+.steps .d{color:#fff}.steps .d:before{background:var(--lime)}
+.map{display:block;width:100%;border-radius:12px;border:1px solid var(--trait)}
+.code{display:flex;gap:8px;margin-top:6px}
+.code b{flex:1;height:54px;border-radius:10px;background:var(--papier);border:1.5px solid var(--nuit);display:grid;place-items:center;font-size:28px;font-weight:800}
+.tight .in{height:40px;font-size:14px}.tight .lbl{margin:8px 0 4px}
+.person{display:flex;align-items:center;gap:12px;background:var(--papier);border-radius:12px;padding:10px 12px;margin:10px 0}
+.av{width:42px;height:42px;border-radius:50%;background:var(--nuit2);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.rnd{width:38px;height:38px;border-radius:50%;background:var(--brume);display:grid;place-items:center;flex:none}
+.cashbox{background:var(--braise-bg);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:12px;color:#5B3300}
+.cashbox b{color:#3F2300}
+.bar{height:8px;border-radius:4px;background:#E4E9F6;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--braise)}
+.big{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--ardoise)}
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--alerte-bg);color:#7D1D0E;border-radius:12px;padding:10px 12px;font-size:13px}
+.alert b{color:#5C1307}
+
+/* ---------- bureau ---------- */
+.dk{width:960px;max-width:100%;height:560px;border:1px solid var(--trait);border-radius:14px;overflow:hidden;display:flex;background:var(--brume);box-shadow:0 18px 40px -22px rgba(12,20,43,.4)}
+.sd{width:196px;background:var(--nuit);color:#C9D1EA;padding:16px 0;flex:none;display:flex;flex-direction:column}
+.sd .lg{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;padding:0 18px 18px;font-size:16px}
+.sd .lg img{width:28px;height:28px;border-radius:7px}
+.sd .it{display:flex;align-items:center;gap:12px;padding:10px 18px;font-size:14px;font-weight:500;position:relative}
+.sd .it.on{color:#fff;font-weight:700;background:var(--nuit2)}
+.sd .it.on:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;background:var(--lime);border-radius:0 3px 3px 0}
+.sd .who{margin-top:auto;padding:12px 18px 0;font-size:12.5px;border-top:1px solid var(--piste)}
+.mn{flex:1;padding:22px 26px;overflow:hidden;min-width:0}
+.mn h3{font-size:22px;margin:0 0 2px;letter-spacing:-.02em;font-weight:800}
+.mn .sub{color:var(--ardoise);font-size:13.5px;margin-bottom:16px}
+.kp{display:flex;background:var(--papier);border-radius:12px;margin-bottom:16px}
+.kp div{flex:1;padding:14px 18px;border-right:1px solid var(--trait)}
+.kp div:last-child{border:0}
+.kp b{display:block;white-space:nowrap;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.kp span{font-size:12.5px;color:var(--ardoise)}
+.kp .lt b{color:var(--alerte)}
+.pn{background:var(--papier);border-radius:12px;padding:14px 16px}
+.pn h4{margin:0 0 8px;font-size:15px;font-weight:700}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:11.5px;color:var(--ardoise);height:100%}
+.bars i{display:block;width:100%;background:var(--nuit);border-radius:4px 4px 0 0}
+.bars i.l{background:var(--alerte);border-radius:4px 4px 0 0}
+.bars .col{display:flex;flex-direction:column;width:100%;justify-content:flex-end}
+.dk table{font-size:13.5px}
+.dk td,.dk th{padding:9px 10px}
+.mini{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:8px;font-weight:700;font-size:12.5px;background:var(--nuit);color:#fff}
+.mini.g{background:transparent;color:var(--nuit);box-shadow:inset 0 0 0 1.5px var(--nuit)}
+.mini.n{background:transparent;color:var(--alerte);box-shadow:inset 0 0 0 1.5px var(--alerte)}
+.edit{border-bottom:1.5px dashed var(--ardoise);padding-bottom:1px}
+
+/* ---------- règles ---------- */
+.sws{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 28px}
+.sws div{width:150px}
+.sws i{display:block;height:74px;border-radius:12px;border:1px solid rgba(12,20,43,.12);margin-bottom:8px}
+.sws b{display:block;font-size:14px}.sws span{font-size:12.5px;color:var(--ardoise)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px;margin-top:8px}
+.rules h4{margin:0 0 4px;font-size:16px}.rules p{margin:0;color:var(--ardoise);font-size:14px}
+.specimen{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:44px 0 6px}
+@media (max-width:700px){.top{padding:0 14px;gap:12px}main{padding:0 14px 60px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="top"><h1><img src="img/logo.png" alt="Logo Deliver-A">Deliver-A — Maquettes · phase 1</h1>
-<nav><a href="#parcours">Parcours</a><a href="#acces">Connexion</a><a href="#acheteur">Acheteur</a><a href="#vendeur">Vendeur</a><a href="#livreur">Livreur</a><a href="#proprio">Propriétaire</a><a href="#etude">Étude de l'existant</a><a href="#regles">Règles de conception</a></nav></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7M14 6h3"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="brand"><img src="img/logo.png" alt="">Deliver-A</div>
+<nav><a href="#parcours">Parcours</a><a href="#acces">Connexion</a><a href="#acheteur">Acheteur</a><a href="#vendeur">Vendeur</a><a href="#livreur">Livreur</a><a href="#proprio">Propriétaire</a><a href="#etude">Étude de l'existant</a><a href="#regles">Charte</a></nav></header>
 <main>
 
-<section id="parcours"><h2>Parcours d'une commande</h2><p class="lead">Du clic de l'acheteur à la livraison, avec l'écran de chaque rôle à chaque étape.</p>
-<div class="flow"><span>Acheteur : choisit et paie (A1–A2)</span><i>→</i><span>Vendeur : valide (V1)</span><i>→</i><span>Vendeur : met à disposition (V1)</span><i>→</i><span>Livreur : prend la course (L1)</span><i>→</i><span>Livreur : livre (L2)</span><i>→</i><span>Acheteur : suit en direct (A3)</span><i>→</i><span>Propriétaire : statistiques (P1)</span></div>
-<div class="note">Les textes, prix et noms sont fictifs. Délai maximum, commission et frais de livraison sont des valeurs d'exemple (60 min, 10 %, 1 000 FCFA) en attendant vos décisions.</div></section>
+<div class="intro"><h1>Maquettes de Deliver-A</h1>
+<p>Dix-sept écrans pour quatre rôles. Le fil rouge visuel est le délai garanti : un anneau vert vif sur bleu nuit montre le temps restant partout où il compte.</p></div>
 
-<section id="acces"><h2>Connexion et inscription</h2><p class="lead">Commun aux trois rôles mobiles. Le propriétaire utilise un accès séparé.</p>
-<div class="row">
-<figure><div class="phone"><div class="bar"><img src="img/logo.png" alt="" width="24" height="24" style="border-radius:6px">Deliver-A</div><div class="body">
-<h3 style="margin:6px 0 2px">Bienvenue</h3><div class="m" style="margin-bottom:10px">Livré en moins de 60 min à Douala</div>
-<div class="l">Téléphone ou email</div><div class="in">6 90 00 00 00</div><div class="l">Mot de passe</div><div class="in">••••••••</div>
-<div class="btn" style="margin:12px 0 8px">Se connecter</div><div class="btn s">Créer un compte</div>
-<div class="m" style="text-align:center;margin-top:14px">Mot de passe oublié ?</div></div></div>
-<figcaption><b>C1 · Connexion.</b> Téléphone ou email, un seul bouton principal. Exigences F-01, F-02.</figcaption></figure>
-<figure><div class="phone"><div class="bar">← Créer un compte</div><div class="body">
-<div class="l">Je suis</div><div class="btns" style="margin-bottom:8px"><div class="btn">Acheteur</div><div class="btn s">Vendeur</div><div class="btn s">Livreur</div></div>
-<div class="l">Nom</div><div class="in">Marie Ngono</div><div class="l">Téléphone</div><div class="in">6 90 00 00 00</div><div class="l">Quartier</div><div class="in">Akwa ▾</div>
-<div class="l">Mot de passe (6 caractères min.)</div><div class="in">••••••••</div>
-<div class="card" style="background:var(--o2);border-color:var(--o)"><span class="m">Vendeur et livreur : pièces justificatives demandées ensuite. Le compte est activé après validation du propriétaire (F-05, F-06).</span></div>
+<section id="parcours" style="padding-top:24px"><h2>Parcours d'une commande</h2><p class="lead">Du choix de l'acheteur à la livraison, avec l'écran de chaque rôle.</p>
+<ol class="flow"><li>L'acheteur choisit et paie <small>&nbsp;A1, A2</small></li><li>Le vendeur valide et prépare <small>&nbsp;V1</small></li><li>Le livreur prend la course <small>&nbsp;L1</small></li><li>Le livreur livre et encaisse <small>&nbsp;L2</small></li><li>L'acheteur suit en direct <small>&nbsp;A3</small></li><li>Le propriétaire contrôle <small>&nbsp;P1, P5</small></li></ol>
+<div class="note">Noms, prix et lieux sont fictifs. Délai maximum (60 min), commission (10 %), frais (1 000 FCFA) et plafond d'espèces (50 000 FCFA) sont des valeurs d'exemple en attendant vos décisions.</div></section>
+
+<section id="acces"><h2>Connexion et inscription</h2><p class="lead">Les trois rôles mobiles passent par les mêmes écrans, avec e-mail et mot de passe. Le propriétaire utilise le bureau.</p>
+<div class="screens">
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="bd" style="padding:0;background:var(--nuit);color:#fff;display:flex;flex-direction:column">
+<div style="padding:54px 24px 24px"><img src="img/logo.png" alt="" width="64" height="64" style="border-radius:16px;display:block;margin-bottom:22px"><div style="font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05">Votre commande, livrée dans le délai annoncé.</div></div>
+<div style="background:var(--brume);color:var(--nuit);flex:1;border-radius:26px 26px 0 0;padding:22px 20px">
+<div class="lbl" style="margin-top:0">E-mail</div><div class="in">marie.ngono@exemple.cm</div>
+<div class="lbl">Mot de passe</div><div class="in"><span>••••••••</span><span class="sp"></span><svg class="i s"><use href="#eye"/></svg></div>
+<div class="btn" style="margin-top:18px">Se connecter</div>
+<div class="btn ghost" style="margin-top:10px">Créer un compte</div>
+<div class="m" style="text-align:center;margin-top:14px">Mot de passe oublié</div></div></div></div>
+<figcaption><b>C1 · Connexion</b>Un seul bouton principal. F-01, F-02.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab"><svg class="i"><use href="#back"/></svg>Créer un compte</div>
+<div class="bd tight"><div class="lbl" style="margin-top:0">Je suis</div><div class="seg"><div class="on">Acheteur</div><div>Vendeur</div><div>Livreur</div></div>
+<div class="lbl">Nom complet</div><div class="in">Marie Ngono</div>
+<div class="lbl">E-mail</div><div class="in">marie.ngono@exemple.cm</div>
+<div class="lbl">Téléphone, pour que le livreur vous joigne</div><div class="in">6 90 00 00 00</div>
+<div class="lbl">Mot de passe, 6 caractères minimum</div><div class="in">••••••••</div>
+<div class="lbl">Quartier</div><div class="in">Bonapriso<span class="sp"></span><svg class="i s"><use href="#chev"/></svg></div>
+<div class="m" style="margin:8px 0 10px;font-size:12.5px">Vendeurs et livreurs : validation du dossier avant activation.</div>
 <div class="btn">Créer mon compte</div></div></div>
-<figcaption><b>C2 · Inscription.</b> Choix du rôle en premier. Vendeurs et livreurs passent par une validation.</figcaption></figure>
+<figcaption><b>C2 · Inscription</b>Le rôle se choisit en premier. Le téléphone sert au contact, il n'est pas vérifié.</figcaption></figure>
 </div></section>
 
 <section id="acheteur"><h2>Acheteur</h2><p class="lead">Commander sans se déplacer ni faire la queue, et voir où est le livreur.</p>
-<div class="row">
-<figure><div class="phone"><div class="bar">Akwa ▾<span class="sp"></span><small>🛒 3</small></div><div class="body">
-<div class="in" style="margin-bottom:4px">🔍 Rechercher un produit…</div><div class="m" style="margin-bottom:6px">📶 Mode économie de données : photos réduites</div>
-<div class="btns" style="margin-bottom:8px"><span class="tag">Tout</span><span class="tag o">Épicerie</span><span class="tag o">Boissons</span><span class="tag o">Maison</span></div>
-<div class="grid2">
-<div class="prod"><div class="ph"></div><h4 style="margin:0;font-size:13px">Riz 5 kg</h4><div class="m">Super U Akwa</div><b style="font-size:13px">4 500 FCFA</b><div class="btn" style="margin-top:6px;padding:6px;font-size:12px">Ajouter</div></div>
-<div class="prod"><div class="ph"></div><h4 style="margin:0;font-size:13px">Huile 1 L</h4><div class="m">Boutique Mama Ève</div><b style="font-size:13px">1 800 FCFA</b><div class="btn" style="margin-top:6px;padding:6px;font-size:12px">Ajouter</div></div>
-<div class="prod"><div class="ph"></div><h4 style="margin:0;font-size:13px">Eau 1,5 L ×6</h4><div class="m">Super U Akwa</div><b style="font-size:13px">2 400 FCFA</b><div class="btn" style="margin-top:6px;padding:6px;font-size:12px">Ajouter</div></div>
-<div class="prod"><div class="ph"></div><h4 style="margin:0;font-size:13px">Savon ×3</h4><div class="m">Boutique Mama Ève</div><b style="font-size:13px">900 FCFA</b><div class="btn" style="margin-top:6px;padding:6px;font-size:12px;background:#ccd3d9">Rupture</div></div></div></div>
-<div class="tabs"><div class="on"><i>🏪</i>Boutique</div><div><i>📦</i>Commandes</div><div><i>👤</i>Profil</div></div></div>
-<figcaption><b>A1 · Boutique.</b> Recherche, catégories, vendeur visible sur chaque produit, rupture grisée. F-20, F-21.</figcaption></figure>
+<div class="screens">
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab"><svg class="i"><use href="#pin"/></svg>Akwa<svg class="i s"><use href="#chev"/></svg><span class="sp"></span><span class="badge" data-n="3"><svg class="i"><use href="#cart"/></svg></span></div>
+<div class="bd"><div class="in ph1" style="margin-bottom:10px"><svg class="i s"><use href="#search"/></svg>Rechercher un produit</div>
+<div class="tabs2"><div class="on">Tout</div><div>Épicerie</div><div>Boissons</div><div>Maison</div></div>
+<div class="guar"><svg class="i"><use href="#clock"/></svg>Livraison en 60 min maximum à Akwa</div>
+<div class="prod" style="margin-top:14px">
+<div><div class="tile">R</div><div class="nm">Riz 5 kg</div><div class="m">Super U Akwa</div><div class="pr">4 500 FCFA<span class="add"><svg class="i s"><use href="#plus"/></svg></span></div></div>
+<div><div class="tile b">H</div><div class="nm">Huile 1 L</div><div class="m">Boutique Mama Ève</div><div class="pr">1 800 FCFA<span class="add"><svg class="i s"><use href="#plus"/></svg></span></div></div>
+<div><div class="tile c">E</div><div class="nm">Eau 1,5 L, pack de 6</div><div class="m">Super U Akwa</div><div class="pr">2 400 FCFA<span class="add"><svg class="i s"><use href="#plus"/></svg></span></div></div>
+<div class="out"><div class="tile d">S</div><div class="nm">Savon, lot de 3</div><div class="m">Boutique Mama Ève</div><div class="pr">900 FCFA<span class="chip">Épuisé</span></div></div></div></div>
+<div class="tb"><div class="on"><svg class="i"><use href="#store"/></svg>Boutique</div><div><svg class="i"><use href="#box"/></svg>Commandes</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>A1 · Boutique</b>Vendeur visible sur chaque produit, rupture grisée, délai annoncé avant même de choisir. F-20, F-21.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">← Panier et paiement</div><div class="body">
-<div class="card"><div class="line"><span>2× Riz 5 kg</span><span>9 000</span></div><div class="line"><span>1× Huile 1 L</span><span>1 800</span></div><div class="line"><span>Livraison</span><span>1 000</span></div><div class="line t"><span>Total</span><span>11 800 FCFA</span></div></div>
-<div class="eta">⏱ Livraison en 60 min maximum</div>
-<div class="l">Adresse enregistrée</div><div class="in">🏠 Domicile · Bonapriso ▾</div><div class="l">Repère</div><div class="in">Face pharmacie du carrefour</div>
-<div class="l">Payer avec</div><div class="btns" style="margin-bottom:8px"><div class="btn">Orange Money</div><div class="btn s">MTN MoMo</div><div class="btn s">Carte</div></div>
-<div class="btn s" style="margin-bottom:8px">Payer à la livraison (espèces ou mobile money)</div>
-<div class="btn o">Confirmer 11 800 FCFA</div><div class="m" style="text-align:center;margin-top:6px">Remboursé automatiquement si le vendeur refuse.</div></div></div>
-<figcaption><b>A2 · Paiement.</b> Total, frais et délai maximum visibles <u>avant</u> de payer. F-22, F-23, F-24.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab"><svg class="i"><use href="#back"/></svg>Panier et paiement</div>
+<div class="bd tight">
+<div class="sum"><div class="ln"><span class="g">2 × Riz 5 kg</span><span class="a">9 000</span></div><div class="ln"><span class="g">1 × Huile 1 L</span><span class="a">1 800</span></div><div class="ln"><span class="g">Livraison</span><span class="a">1 000</span></div><div class="ln tot"><span class="g">Total</span><span class="a">11 800 FCFA</span></div></div>
+<div class="guar" style="margin:8px 0 2px;padding:7px 12px"><svg class="i s"><use href="#clock"/></svg>Livré en 60 min maximum</div>
+<div class="lbl">Adresse</div><div class="in" style="height:auto;padding:7px 12px"><svg class="i s"><use href="#pin"/></svg><span><b>Domicile, Bonapriso</b><br><span class="m">Face pharmacie du carrefour</span></span><span class="sp"></span><svg class="i s"><use href="#chev"/></svg></div>
+<div class="lbl">Payer avec</div>
+<div class="pay on"><span class="lg">OM</span><span><div class="t">Orange Money</div></span><span class="rd"></span></div>
+<div class="pay"><span class="lg">MoMo</span><span><div class="t">MTN MoMo</div></span><span class="rd"></span></div>
+<div class="pay"><span class="lg"><svg class="i s"><use href="#cash"/></svg></span><span><div class="t">À la livraison</div><div class="m">Espèces remises au livreur</div></span><span class="rd"></span></div>
+<div class="btn" style="margin-top:8px;height:46px">Payer 11 800 FCFA</div></div></div>
+<figcaption><b>A2 · Paiement</b>Total, frais et délai visibles avant de payer. Remboursement automatique si le vendeur refuse. F-22 à F-24.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">← Commande 4F2A<span class="sp"></span><small>En livraison</small></div><div class="body">
-<div class="steps"><span class="d">Payée</span><span class="d">Validée</span><span class="d">Prête</span><span class="d">En route</span><span>Livrée</span></div>
-<svg class="map" viewBox="0 0 320 190" id="map-a3"></svg>
-<div class="eta" style="margin-top:8px">Arrivée estimée dans 14 min · reste 46 min sur 60</div>
-<div class="card"><h4>Jean-Paul · Moto rouge</h4><div class="m">Position mise à jour il y a 6 s</div><div class="btns" style="margin-top:6px"><div class="btn s">📞 Appeler</div><div class="btn s">💬 Message</div></div></div>
-<div class="card"><h4>Code de remise : 4 8 2 7</h4><div class="m">À donner au livreur à la réception.</div></div></div></div>
-<figcaption><b>A3 · Suivi en direct.</b> Étapes, carte, délai restant et code de remise (preuve de livraison). F-25, F-33.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab"><svg class="i"><use href="#back"/></svg>Commande 4F2A<span class="sp"></span><span class="chip nuit" style="background:var(--piste)">En livraison</span></div>
+<div class="steps" style="margin-top:0;margin-bottom:0"><div class="d">Payée</div><div class="d">Validée</div><div class="d">Prête</div><div class="d">En route</div><div>Livrée</div></div>
+<div class="bd" style="padding-top:0">
+<div class="hero" style="margin-top:0;border-radius:0"><span class="ring" data-min="46" data-max="60" data-size="112" data-unit="min"></span><div class="big">Arrivée avant 15:12<small>Délai garanti : 60 min maximum</small></div></div>
+<svg class="map" id="map-a3" viewBox="0 0 300 150" style="height:128px"></svg>
+<div class="person"><span class="av">JP</span><div style="flex:1"><div style="font-weight:700">Jean-Paul, moto rouge</div><div class="m">Position mise à jour il y a 6 s</div></div><span class="rnd"><svg class="i s"><use href="#phone"/></svg></span><span class="rnd"><svg class="i s"><use href="#chat"/></svg></span></div>
+<div class="lbl" style="margin-top:2px">Code de remise, à donner au livreur</div><div class="code"><b>4</b><b>8</b><b>2</b><b>7</b></div></div></div>
+<figcaption><b>A3 · Suivi en direct</b>L'anneau montre le temps restant sur le délai garanti. Le code de remise prouve la livraison. F-25, F-33.</figcaption></figure>
 </div></section>
 
-<section id="vendeur"><h2>Vendeur</h2><p class="lead">Valider vite, gérer ses produits et ses prix, voir ce qu'il touche. Écrans mobiles ; les supermarchés utilisent aussi la version ordinateur.</p>
-<div class="row">
-<figure><div class="phone"><div class="bar">Boutique Mama Ève<span class="sp"></span><small>🔔 2</small></div><div class="body">
-<div class="m" style="margin-bottom:6px">🔔 Sonnerie à chaque nouvelle commande · utilisable sur tablette</div>
-<div class="card" style="border-color:var(--o)"><div style="display:flex;justify-content:space-between"><h4>Commande 4F2A · 11 800</h4><span class="tag o">Nouvelle · payée</span></div><div class="m">2× Riz 5 kg, 1× Huile 1 L → Bonapriso</div><div class="m">Reçue il y a 2 min</div><div class="btns" style="margin-top:6px"><div class="btn">Valider</div><div class="btn r">Refuser</div></div></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><h4>Commande 3B91 · 4 500</h4><span class="tag">Validée</span></div><div class="m">1× Riz 5 kg → Akwa</div><div class="btn o" style="margin-top:6px">Mettre à disposition</div></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><h4>Commande 2C07 · 1 800</h4><span class="tag">Prête</span></div><div class="m">Le livreur arrive dans 5 min</div></div></div>
-<div class="tabs"><div class="on"><i>🧾</i>Commandes</div><div><i>🏷️</i>Produits</div><div><i>💰</i>Gains</div></div></div>
-<figcaption><b>V1 · Commandes.</b> Les nouvelles commandes payées passent en haut avec leurs deux actions. Refuser rembourse et remet le stock. F-11 à F-13.</figcaption></figure>
+<section id="vendeur"><h2>Vendeur</h2><p class="lead">Valider vite, tenir son catalogue à jour, comprendre ce qu'on va lui verser. Utilisable sur une tablette posée au comptoir.</p>
+<div class="screens">
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab">Boutique Mama Ève<span class="sp"></span><span class="badge" data-n="2"><svg class="i"><use href="#bell"/></svg></span></div>
+<div class="bd"><div class="tabs2"><div class="on">Nouvelles 2</div><div>En cours 3</div><div>Terminées</div></div>
+<div class="ln" style="align-items:flex-start"><span class="g"><div class="t">Commande 4F2A <span class="chip ok">Payée</span></div><div class="m" style="margin:3px 0 8px">Il y a 2 min · Marie N., Bonapriso</div><div style="font-size:14px">2 × Riz 5 kg<br>1 × Huile 1 L</div></span><span class="a" style="font-size:17px">10 800</span></div>
+<div class="btns" style="margin:-2px 0 14px"><div class="btn no sm">Refuser</div><div class="btn sm">Valider</div></div>
+<div class="ln" style="align-items:flex-start"><span class="g"><div class="t">Commande 7C10 <span class="chip cash">Espèces</span></div><div class="m" style="margin:3px 0 8px">Il y a 5 min · Paul E., Akwa</div><div style="font-size:14px">3 × Eau 1,5 L, pack de 6</div></span><span class="a" style="font-size:17px">7 200</span></div>
+<div class="btns" style="margin-top:-2px"><div class="btn no sm">Refuser</div><div class="btn sm">Valider</div></div></div>
+<div class="tb"><div class="on"><svg class="i"><use href="#box"/></svg>Commandes</div><div><svg class="i"><use href="#store"/></svg>Produits</div><div><svg class="i"><use href="#wallet"/></svg>Encaissements</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>V1 · Commandes</b>Une sonnerie à chaque nouvelle commande. Refuser rembourse l'acheteur et remet le stock. F-11 à F-13.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">Produits et prix<span class="sp"></span><small>＋ Ajouter</small></div><div class="body">
-<div class="card"><h4>Riz 5 kg</h4><div class="grid2"><div><div class="l">Prix (FCFA)</div><div class="in" style="margin:0">4 500</div></div><div><div class="l">Stock</div><div class="in" style="margin:0">10</div></div></div><div class="btns" style="margin-top:6px"><div class="btn s">Enregistrer</div><div class="btn s">Masquer</div></div></div>
-<div class="card"><h4>Huile 1 L</h4><div class="grid2"><div><div class="l">Prix (FCFA)</div><div class="in" style="margin:0">1 800</div></div><div><div class="l">Stock</div><div class="in" style="margin:0">3 <span class="tag r">Stock bas</span></div></div></div></div>
-<div class="card"><h4>Savon ×3 <span class="tag o">Masqué</span></h4><div class="m">Stock 0</div></div></div>
-<div class="tabs"><div><i>🧾</i>Commandes</div><div class="on"><i>🏷️</i>Produits</div><div><i>💰</i>Gains</div></div></div>
-<figcaption><b>V2 · Produits et prix.</b> Prix et stock modifiables sur place, alerte de stock bas, import en masse pour les gros vendeurs. F-10, F-15.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab">Produits<span class="sp"></span><svg class="i"><use href="#plus"/></svg></div>
+<div class="bd"><div class="in ph1"><svg class="i s"><use href="#search"/></svg>Rechercher dans mon catalogue</div>
+<div style="margin-top:6px">
+<div class="ln"><span class="tile sm">R</span><span class="g"><div class="t">Riz 5 kg</div><div class="m">48 en stock</div></span><span class="a edit">4 500</span><span class="sw on"></span></div>
+<div class="ln"><span class="tile sm b">H</span><span class="g"><div class="t">Huile 1 L</div><div class="m">3 en stock <span class="chip cash">Stock bas</span></div></span><span class="a edit">1 800</span><span class="sw on"></span></div>
+<div class="ln"><span class="tile sm c">E</span><span class="g"><div class="t">Eau 1,5 L, pack de 6</div><div class="m">112 en stock</div></span><span class="a edit">2 400</span><span class="sw on"></span></div>
+<div class="ln"><span class="tile sm d">S</span><span class="g"><div class="t">Savon, lot de 3</div><div class="m">Épuisé</div></span><span class="a edit">900</span><span class="sw"></span></div>
+<div class="ln"><span class="tile sm">L</span><span class="g"><div class="t">Lait en poudre 400 g</div><div class="m">26 en stock</div></span><span class="a edit">2 950</span><span class="sw on"></span></div></div>
+<div class="btn ghost" style="margin-top:12px">Importer un catalogue (tableur)</div></div>
+<div class="tb"><div><svg class="i"><use href="#box"/></svg>Commandes</div><div class="on"><svg class="i"><use href="#store"/></svg>Produits</div><div><svg class="i"><use href="#wallet"/></svg>Encaissements</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>V2 · Produits et prix</b>Prix modifiable sur place (trait pointillé), interrupteur de mise en vente, import en masse pour les gros vendeurs. F-10, F-15.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">Encaissements</div><div class="body">
-<div class="grid2"><div class="stat"><b>42</b><span class="m">commandes payées</span></div><div class="stat"><b>184 500</b><span class="m">ventes brutes</span></div><div class="stat"><b>18 450</b><span class="m">commission (10 %)</span></div><div class="stat" style="border-color:var(--g)"><b style="color:var(--g)">166 050</b><span class="m">net à recevoir</span></div></div>
-<div class="l" style="margin-top:10px">Reversements</div>
-<div class="card"><div class="line"><span>Semaine du 14 déc.</span><span class="tag">Versé</span></div><div class="line"><span>Montant</span><span><b>92 300 FCFA</b></span></div></div>
-<div class="card"><div class="line"><span>Semaine du 21 déc.</span><span class="tag o">En cours</span></div><div class="line"><span>Montant</span><span><b>73 750 FCFA</b></span></div></div></div>
-<div class="tabs"><div><i>🧾</i>Commandes</div><div><i>🏷️</i>Produits</div><div class="on"><i>💰</i>Gains</div></div></div>
-<figcaption><b>V3 · Encaissements.</b> Brut, commission, net et historique des reversements par le propriétaire. F-14.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab">Encaissements</div>
+<div class="bd"><div class="m">Net à recevoir, semaine du 14 au 20 déc.</div><div class="big" style="margin:4px 0 14px">212 400 <small>FCFA</small></div>
+<div class="sum"><div class="ln"><span class="g">Ventes</span><span class="a">236 000</span></div><div class="ln"><span class="g">Commission Deliver-A, 10 %</span><span class="a">− 23 600</span></div><div class="ln tot"><span class="g">Net</span><span class="a">212 400</span></div></div>
+<div class="lbl" style="margin-top:18px">Versements</div>
+<div class="ln"><span class="g"><div class="t">Semaine précédente</div><div class="m">Versé le 14 déc.</div></span><span class="a">92 300</span><span class="chip ok">Versé</span></div>
+<div class="ln" style="align-items:flex-start"><span class="g"><div class="t">Commandes payées en espèces</div><div class="m">Versées dès que le livreur a reversé les espèces</div></span><span class="a">18 700</span><span class="chip cash">En attente</span></div></div>
+<div class="tb"><div><svg class="i"><use href="#box"/></svg>Commandes</div><div><svg class="i"><use href="#store"/></svg>Produits</div><div class="on"><svg class="i"><use href="#wallet"/></svg>Encaissements</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>V3 · Encaissements</b>Ventes, commission, net et versements. Les commandes en espèces sont versées après reversement. F-14.</figcaption></figure>
 </div></section>
 
-<section id="livreur"><h2>Livreur</h2><p class="lead">Trouver une course, se rendre chez le vendeur puis chez l'acheteur, et suivre ses gains. Gros boutons : utilisable d'une main sur une moto à l'arrêt.</p>
-<div class="row">
-<figure><div class="phone"><div class="bar">Courses disponibles<span class="sp"></span><small>● En ligne</small></div><div class="body">
-<div class="card"><div style="display:flex;justify-content:space-between"><h4>Akwa → Bonapriso</h4><b>1 000 FCFA</b></div><div class="m">Retrait à 0,8 km · livraison 2,1 km · ≈ 18 min</div><div class="m">2 articles · paiement déjà fait</div><div class="btn" style="margin-top:6px">Prendre la course</div></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><h4>Deido → Bali</h4><b>800 FCFA</b></div><div class="m">Retrait à 1,9 km · livraison 1,2 km · ≈ 15 min</div><div class="btn" style="margin-top:6px">Prendre la course</div></div>
-<div class="card"><div class="m">La première personne qui accepte obtient la course. Plus tard : attribution automatique au plus proche (F-35).</div></div></div>
-<div class="tabs"><div class="on"><i>📍</i>Courses</div><div><i>💰</i>Gains</div><div><i>👤</i>Profil</div></div></div>
-<figcaption><b>L1 · Courses.</b> Distance, gain et durée visibles avant d'accepter. Interrupteur en ligne / hors ligne. F-30, F-31.</figcaption></figure>
+<section id="livreur"><h2>Livreur</h2><p class="lead">Prendre une course, livrer dans le délai, encaisser les espèces et savoir ce qu'il doit reverser. Gros boutons : utilisable d'une main, à l'arrêt.</p>
+<div class="screens">
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab">Courses<span class="sp"></span><small>En ligne</small><span class="sw on"></span></div>
+<div class="bd">
+<div class="ln" style="align-items:flex-start"><span class="tchip" style="margin-top:2px"><span class="ring sm" data-min="52" data-max="60" data-size="38"></span></span><span class="g"><div class="t">Akwa vers Bonapriso</div><div class="m">0,8 km puis 2,1 km, environ 18 min<br>Livrer avant 15:12</div><div style="margin-top:6px"><span class="chip ok">Déjà payée</span></div></span><span class="a" style="font-size:17px">1 000</span></div>
+<div class="btn sm" style="margin:-2px 0 10px">Prendre la course</div>
+<div class="ln" style="align-items:flex-start"><span class="tchip" style="margin-top:2px"><span class="ring sm" data-min="41" data-max="60" data-size="38"></span></span><span class="g"><div class="t">Deido vers Bali</div><div class="m">1,4 km puis 1,9 km, environ 15 min</div><div style="margin-top:6px"><span class="chip cash">Espèces 7 200</span></div></span><span class="a" style="font-size:17px">800</span></div>
+<div class="ln" style="align-items:flex-start"><span class="tchip" style="margin-top:2px"><span class="ring sm" data-min="58" data-max="60" data-size="38"></span></span><span class="g"><div class="t">Bepanda vers Makepe</div><div class="m">2,2 km puis 3,0 km, environ 24 min</div><div style="margin-top:6px"><span class="chip cash">Espèces 46 000</span></div></span><span class="a" style="font-size:17px">1 200</span></div>
+<div class="alert"><svg class="i s"><use href="#alert"/></svg><span><b>Plafond d'espèces atteint pour cette course.</b> Reversez vos espèces pour la prendre.</span></div></div>
+<div class="tb"><div class="on"><svg class="i"><use href="#pin"/></svg>Courses</div><div><svg class="i"><use href="#wallet"/></svg>Gains</div><div><svg class="i"><use href="#cash"/></svg>Caisse</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>L1 · Courses</b>Distance, gain, temps restant et mode de paiement avant d'accepter. Première personne à appuyer = course attribuée. F-30, F-31.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">Course en cours<span class="sp"></span><small>Reste 46 min</small></div><div class="body">
-<div class="steps"><span class="d">Retrait</span><span class="d">En route</span><span>Remise</span></div>
-<svg class="map" viewBox="0 0 320 190" id="map-l2" style="height:120px"></svg>
-<div class="card" style="margin-top:6px"><h4>Livrer à Marie Ngono</h4><div class="m">Bonapriso · face pharmacie du carrefour · 📞 Appeler · 🧭 Itinéraire</div></div>
-<div class="card" style="border-color:var(--o);background:var(--o2)"><div class="line"><b>💵 Paiement en espèces</b><b>11 800</b></div><div class="m">À encaisser auprès de l'acheteur (FCFA)</div></div>
-<div class="l">Montant reçu</div><div class="in">11 800</div>
-<div class="l">Code donné par l'acheteur</div><div class="in" style="letter-spacing:6px;text-align:center;font-size:18px">4 8 2 7</div>
-<div class="btn">Confirmer livraison et encaissement</div></div></div>
-<figcaption><b>L2 · Livraison.</b> Itinéraire, contact, code de remise obligatoire pour clore la course. Pour une commande en espèces : montant à encaisser et montant reçu (jamais inférieur au total). F-32, F-33.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab"><svg class="i"><use href="#back"/></svg>Course 4F2A<span class="sp"></span><small>Livraison</small></div>
+<div class="bd" style="padding-top:0"><div class="hero" style="margin:0 -16px 12px;padding:0 16px 16px;gap:14px"><span class="ring sm-l" data-min="46" data-max="60" data-size="84" data-unit="min"></span><div class="big" style="font-size:14px">Remise chez Marie Ngono<small>Bonapriso, face pharmacie du carrefour</small></div></div>
+<svg class="map" id="map-l2" viewBox="0 0 300 150" style="height:104px"></svg>
+<div class="btns" style="margin:10px 0"><div class="btn ghost sm"><svg class="i s"><use href="#phone"/></svg>Appeler</div><div class="btn ghost sm"><svg class="i s"><use href="#nav"/></svg>Itinéraire</div></div>
+<div class="cashbox"><svg class="i"><use href="#cash"/></svg><div style="flex:1;font-size:13px">À encaisser en espèces<br><b style="font-size:20px">11 800 FCFA</b></div></div>
+<div class="lbl">Montant reçu</div><div class="in">11 800</div>
+<div class="lbl">Code donné par l'acheteur</div><div class="code" style="margin-top:0"><b style="height:42px;font-size:22px">4</b><b style="height:42px;font-size:22px">8</b><b style="height:42px;font-size:22px">2</b><b style="height:42px;font-size:22px">7</b></div>
+<div class="btn" style="margin-top:12px">Confirmer livraison et encaissement</div></div></div>
+<figcaption><b>L2 · Livraison</b>Code de remise obligatoire. Pour une commande en espèces : montant à encaisser et montant reçu, jamais inférieur au total. F-32, F-33.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">Mes gains</div><div class="body">
-<div class="grid2"><div class="stat"><b>6</b><span class="m">courses aujourd'hui</span></div><div class="stat" style="border-color:var(--g)"><b style="color:var(--g)">5 600</b><span class="m">FCFA gagnés</span></div></div>
-<div class="l" style="margin-top:10px">Historique</div>
-<div class="card"><div class="line"><span>Akwa → Bonapriso</span><b>1 000</b></div><div class="m">Livrée en 32 min · dans les délais</div></div>
-<div class="card"><div class="line"><span>Deido → Bali</span><b>800</b></div><div class="m">Livrée en 21 min · dans les délais</div></div>
-<div class="card"><div class="line"><span>Bepanda → Makepe</span><b>1 200</b></div><div class="m"><span class="tag r">Retard 9 min</span></div></div></div>
-<div class="tabs"><div><i>📍</i>Courses</div><div class="on"><i>💰</i>Gains</div><div><i>👤</i>Profil</div></div></div>
-<figcaption><b>L3 · Gains.</b> Revenus du jour et historique avec respect des délais. F-34.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab">Mes gains</div>
+<div class="bd"><div class="m">Aujourd'hui</div><div class="big" style="margin:4px 0 4px">5 600 <small>FCFA</small></div><div class="m" style="margin-bottom:12px"><b>6 courses</b>, 5 dans le délai</div>
+<div class="lbl">Courses du jour</div>
+<div class="ln"><span class="g"><div class="t">Akwa vers Bonapriso</div><div class="m">Livrée en 32 min</div></span><span class="a">1 000</span><span class="chip ok">Dans le délai</span></div>
+<div class="ln"><span class="g"><div class="t">Deido vers Bali</div><div class="m">Livrée en 21 min</div></span><span class="a">800</span><span class="chip ok">Dans le délai</span></div>
+<div class="ln"><span class="g"><div class="t">Bonanjo vers Akwa</div><div class="m">Livrée en 27 min</div></span><span class="a">1 000</span><span class="chip ok">Dans le délai</span></div>
+<div class="ln"><span class="g"><div class="t">Bepanda vers Makepe</div><div class="m">Livrée en 69 min</div></span><span class="a">1 200</span><span class="chip late">Retard 9 min</span></div></div>
+<div class="tb"><div><svg class="i"><use href="#pin"/></svg>Courses</div><div class="on"><svg class="i"><use href="#wallet"/></svg>Gains</div><div><svg class="i"><use href="#cash"/></svg>Caisse</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>L3 · Gains</b>Revenus du jour et respect du délai sur chaque course. F-34.</figcaption></figure>
 
-<figure><div class="phone"><div class="bar">Ma caisse</div><div class="body">
-<div class="card"><div class="m">Espèces détenues à reverser</div><div style="font-size:26px;font-weight:800;color:var(--g)">34 600 <small style="font-size:13px">FCFA</small></div>
-<div style="height:8px;background:var(--g2);border-radius:99px;margin:8px 0 4px;overflow:hidden"><div style="width:69%;height:100%;background:var(--o)"></div></div>
-<div class="m">Plafond 50 000 FCFA · reste 15 400 avant blocage des courses en espèces</div></div>
-<div class="card" style="border-color:var(--r);background:var(--r2)"><b>⏰ À reverser avant ce soir 20 h</b><div class="m">Le solde doit être remis au point de reversement.</div></div>
-<div class="l">Encaissements en attente</div>
-<div class="card"><div class="line"><span>Commande 4F2A · Bonapriso</span><b>11 800</b></div><div class="m">Aujourd'hui 14:12 · <span class="tag o">À reverser</span></div></div>
-<div class="card"><div class="line"><span>Commande 7C10 · Akwa</span><b>9 300</b></div><div class="m">Aujourd'hui 11:40 · <span class="tag o">À reverser</span></div></div>
-<div class="card"><div class="line"><span>Commande 3B77 · Deido</span><b>13 500</b></div><div class="m">Hier 17:05 · <span class="tag r">En retard de reversement</span></div></div>
-<div class="card"><div class="line"><span>Commande 9D31 · Bonanjo</span><b>6 200</b></div><div class="m">Hier · <span class="tag">Reversée</span></div></div></div>
-<div class="tabs"><div><i>📍</i>Courses</div><div><i>💰</i>Gains</div><div class="on"><i>💵</i>Caisse</div><div><i>👤</i>Profil</div></div></div>
-<figcaption><b>L4 · Caisse.</b> Solde d'espèces à reverser, plafond, échéance, historique. Au-delà du plafond, les courses en espèces sont bloquées (message « plafond atteint »). Valeurs d'exemple.</figcaption></figure>
+<figure><div class="ph"><div class="sb"><span>9:41</span><i><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></i></div>
+<div class="ab">Ma caisse</div>
+<div class="bd"><div class="m">Espèces que vous devez reverser</div><div class="big" style="margin:4px 0 0">34 600 <small>FCFA</small></div>
+<div class="bar"><i style="width:69%"></i></div><div class="m">Plafond 50 000 FCFA. Il reste 15 400 avant le blocage des courses en espèces.</div>
+<div class="alert" style="margin:12px 0 4px"><svg class="i s"><use href="#clock"/></svg><span><b>À reverser avant ce soir 20 h</b><br>Remettez le solde au point de reversement.</span></div>
+<div class="lbl">Encaissements</div>
+<div class="ln"><span class="g"><div class="t">4F2A, Bonapriso</div><div class="m">Aujourd'hui 14:12</div></span><span class="a">11 800</span><span class="chip cash">À reverser</span></div>
+<div class="ln"><span class="g"><div class="t">7C10, Akwa</div><div class="m">Aujourd'hui 11:40</div></span><span class="a">9 300</span><span class="chip cash">À reverser</span></div>
+<div class="ln"><span class="g"><div class="t">3B77, Deido</div><div class="m">Hier 17:05</div></span><span class="a">13 500</span><span class="chip late">En retard</span></div>
+<div class="ln"><span class="g"><div class="t">9D31, Bonanjo</div><div class="m">Hier</div></span><span class="a">6 200</span><span class="chip ok">Reversée</span></div></div>
+<div class="tb"><div><svg class="i"><use href="#pin"/></svg>Courses</div><div><svg class="i"><use href="#wallet"/></svg>Gains</div><div class="on"><svg class="i"><use href="#cash"/></svg>Caisse</div><div><svg class="i"><use href="#user"/></svg>Profil</div></div></div>
+<figcaption><b>L4 · Caisse</b>Solde à reverser, plafond et échéance. Au-delà du plafond, les courses en espèces sont bloquées. Valeurs d'exemple.</figcaption></figure>
 </div></section>
 
-<section id="proprio"><h2>Propriétaire</h2><p class="lead">Écrans pour ordinateur : piloter la qualité de service, encaisser, valider les partenaires, régler les paramètres.</p>
-<div class="row">
-<figure><div class="desk"><div class="bar">Deliver-A · Propriétaire<span class="sp"></span><small>admin</small></div>
-<div class="dtab"><div class="on">Tableau de bord</div><div>Partenaires</div><div>Paiements</div><div>Espèces</div><div>Paramètres</div></div>
-<div class="body"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">
-<div class="stat"><b>128</b><span class="m">commandes</span></div><div class="stat"><b>109</b><span class="m">livrées</span></div><div class="stat"><b>14</b><span class="m">en cours</span></div><div class="stat" style="border-color:var(--r)"><b style="color:var(--r)">3</b><span class="m">en retard</span></div>
-<div class="stat"><b>91 %</b><span class="m">dans les délais</span></div><div class="stat"><b>41 min</b><span class="m">délai moyen</span></div><div class="stat"><b>1 512 400</b><span class="m">FCFA encaissés</span></div><div class="stat"><b>151 240</b><span class="m">commissions</span></div></div>
-<table><tr><th>Commande</th><th>Vendeur</th><th>Quartier</th><th>Statut</th><th>Délai</th></tr>
-<tr><td>4F2A</td><td>Mama Ève</td><td>Bonapriso</td><td>En livraison</td><td>14 min restantes</td></tr>
-<tr><td>3B91</td><td>Super U Akwa</td><td>Akwa</td><td>Validée</td><td>38 min restantes</td></tr>
-<tr><td>2A55</td><td>Super U Akwa</td><td>Deido</td><td><span class="tag r">En retard</span></td><td>+12 min</td></tr></table></div></div>
-<figcaption><b>P1 · Tableau de bord.</b> Statistiques de livraison, retards en rouge, encaissements. F-40, F-44.</figcaption></figure>
+<section id="proprio"><h2>Propriétaire</h2><p class="lead">Écrans pour ordinateur : suivre la qualité de service, contrôler l'argent, valider les partenaires, régler les paramètres.</p>
+<div class="screens">
+<figure class="wide"><div class="dk"><div class="sd"><div class="lg"><img src="img/logo.png" alt="">Deliver-A</div>
+<div class="it on"><svg class="i"><use href="#grid"/></svg>Tableau de bord</div><div class="it"><svg class="i"><use href="#users"/></svg>Partenaires</div><div class="it"><svg class="i"><use href="#wallet"/></svg>Paiements</div><div class="it"><svg class="i"><use href="#cash"/></svg>Espèces</div><div class="it"><svg class="i"><use href="#sliders"/></svg>Paramètres</div><div class="who">Propriétaire<br>admin@deliver-a.cm</div></div>
+<div class="mn"><h3>Tableau de bord</h3><div class="sub">Aujourd'hui, 22 décembre</div>
+<div class="kp"><div><b>128</b><span>commandes</span></div><div><b>111</b><span>livrées</span></div><div class="lt"><b>7</b><span>en retard</span></div><div><b>94 %</b><span>dans le délai</span></div><div><b>1 512 400</b><span>FCFA encaissés</span></div></div>
+<div class="cols"><div class="pn"><h4>Livraisons des 7 derniers jours</h4><div class="bars">
+<div><span class="col"><i style="height:78px"></i></span>Mer</div><div><span class="col"><i style="height:92px"></i></span>Jeu</div><div><span class="col"><i class="l" style="height:6px"></i><i style="height:88px;border-radius:0"></i></span>Ven</div><div><span class="col"><i class="l" style="height:9px"></i><i style="height:104px;border-radius:0"></i></span>Sam</div><div><span class="col"><i style="height:96px"></i></span>Dim</div><div><span class="col"><i class="l" style="height:5px"></i><i style="height:84px;border-radius:0"></i></span>Lun</div><div><span class="col"><i class="l" style="height:7px"></i><i style="height:104px;border-radius:0"></i></span>Auj.</div></div></div>
+<div class="pn"><h4>Retards en cours</h4><table><tr><td><b>2A55</b><br><span class="m">Super U Akwa, Deido</span></td><td style="text-align:right"><span class="chip late">+12 min</span></td></tr><tr><td><b>3B77</b><br><span class="m">Boutique Mama Ève, Bali</span></td><td style="text-align:right"><span class="chip late">+6 min</span></td></tr><tr><td><b>9F02</b><br><span class="m">Épicerie Njoya, Makepe</span></td><td style="text-align:right"><span class="chip late">+3 min</span></td></tr></table></div></div></div></div>
+<figcaption><b>P1 · Tableau de bord</b>La part de livraisons dans le délai passe avant le chiffre d'affaires. Le rouge ne sert qu'aux retards. F-40, F-44.</figcaption></figure>
 
-<figure><div class="desk"><div class="bar">Deliver-A · Propriétaire<span class="sp"></span><small>admin</small></div>
-<div class="dtab"><div>Tableau de bord</div><div class="on">Partenaires</div><div>Paiements</div><div>Espèces</div><div>Paramètres</div></div>
-<div class="body"><div class="l" style="margin:0 0 6px">À valider (3)</div>
-<table><tr><th>Nom</th><th>Rôle</th><th>Pièces</th><th>Action</th></tr>
-<tr><td>Boutique Chez Paul</td><td>Vendeur</td><td>Registre commerce ✓</td><td><span class="tag">Valider</span> <span class="tag r">Refuser</span></td></tr>
-<tr><td>Hyper Douala SARL</td><td>Vendeur</td><td>Registre ✓ · NIU ✓</td><td><span class="tag">Valider</span> <span class="tag r">Refuser</span></td></tr>
-<tr><td>Eric Mbarga</td><td>Livreur</td><td>CNI ✓ · Permis ✗</td><td><span class="tag o">Demander pièce</span></td></tr></table>
-<div class="l" style="margin-top:12px">Partenaires actifs : 24 vendeurs · 41 livreurs · <span class="tag r">Suspendre un compte</span></div></div></div>
-<figcaption><b>P2 · Partenaires.</b> Validation des pièces avant activation, suspension. F-42.</figcaption></figure>
+<figure class="wide"><div class="dk"><div class="sd"><div class="lg"><img src="img/logo.png" alt="">Deliver-A</div>
+<div class="it"><svg class="i"><use href="#grid"/></svg>Tableau de bord</div><div class="it on"><svg class="i"><use href="#users"/></svg>Partenaires</div><div class="it"><svg class="i"><use href="#wallet"/></svg>Paiements</div><div class="it"><svg class="i"><use href="#cash"/></svg>Espèces</div><div class="it"><svg class="i"><use href="#sliders"/></svg>Paramètres</div><div class="who">Propriétaire<br>admin@deliver-a.cm</div></div>
+<div class="mn"><h3>Partenaires</h3><div class="sub">Vendeurs et livreurs</div>
+<div class="tabs2" style="margin:0 0 12px;padding:0"><div class="on">À valider 3</div><div>Actifs 24</div><div>Suspendus 1</div></div>
+<div class="pn" style="padding:4px 8px"><table><tr><th>Nom</th><th>Rôle</th><th>Quartier</th><th>Pièces</th><th></th></tr>
+<tr><td><b>Épicerie Njoya</b></td><td>Vendeur</td><td>Makepe</td><td><span class="chip ok">Complètes</span></td><td style="text-align:right"><span class="mini">Valider</span></td></tr>
+<tr><td><b>Paul Essomba</b></td><td>Livreur</td><td>Akwa</td><td><span class="chip ok">Complètes</span></td><td style="text-align:right"><span class="mini">Valider</span></td></tr>
+<tr><td><b>Eric Mbarga</b></td><td>Livreur</td><td>Deido</td><td><span class="chip cash">Permis manquant</span></td><td style="text-align:right"><span class="mini g">Demander la pièce</span></td></tr></table></div></div></div>
+<figcaption><b>P2 · Partenaires</b>Les pièces se vérifient avant l'activation. La suspension reste possible à tout moment. F-42.</figcaption></figure>
 
-<figure><div class="desk"><div class="bar">Deliver-A · Propriétaire<span class="sp"></span><small>admin</small></div>
-<div class="dtab"><div>Tableau de bord</div><div>Partenaires</div><div>Paiements</div><div>Espèces</div><div class="on">Paramètres</div></div>
-<div class="body"><div class="l" style="margin:0 0 6px">Zones, délais et frais</div>
-<table><tr><th>Zone</th><th>Quartiers</th><th>Délai max.</th><th>Frais livraison</th><th></th></tr>
-<tr><td>Centre</td><td>Akwa, Bonanjo, Bonapriso</td><td>45 min</td><td>1 000</td><td>Modifier</td></tr>
-<tr><td>Nord</td><td>Deido, Bali, Bepanda</td><td>60 min</td><td>1 200</td><td>Modifier</td></tr>
-<tr><td>Périphérie</td><td>Makepe, Logpom, Kotto</td><td>90 min</td><td>1 500</td><td>Modifier</td></tr></table>
-<div class="grid2" style="margin-top:10px"><div><div class="l">Commission plateforme</div><div class="in">10 %</div></div><div><div class="l">Reversement aux vendeurs</div><div class="in">Chaque semaine ▾</div></div></div></div></div>
-<figcaption><b>P3 · Paramètres.</b> Délai maximum et frais par zone, commission, rythme des reversements. F-43. Les valeurs sont des exemples.</figcaption></figure>
-<figure><div class="desk"><div class="bar">Deliver-A · Propriétaire<span class="sp"></span><small>admin</small></div>
-<div class="dtab"><div>Tableau de bord</div><div>Partenaires</div><div class="on">Paiements</div><div>Espèces</div><div>Paramètres</div></div>
-<div class="body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px"><div class="stat"><b>1 512 400</b><span class="m">encaissé (FCFA)</span></div><div class="stat"><b>1 090 600</b><span class="m">à reverser aux vendeurs</span></div><div class="stat"><b>270 560</b><span class="m">à payer aux livreurs</span></div></div>
-<table><tr><th>Bénéficiaire</th><th>Rôle</th><th>Période</th><th>Montant</th><th>Statut</th></tr>
-<tr><td>Boutique Mama Ève</td><td>Vendeur</td><td>14–20 déc.</td><td>92 300</td><td><span class="tag">Versé</span></td></tr>
-<tr><td>Super U Akwa</td><td>Vendeur</td><td>14–20 déc.</td><td>418 900</td><td><span class="tag o">À verser</span></td></tr>
-<tr><td>Jean-Paul K.</td><td>Livreur</td><td>14–20 déc.</td><td>31 400</td><td><span class="tag o">À verser</span></td></tr></table>
-<div class="l" style="margin-top:8px">Rapprochement avec le prestataire de paiement : <span class="tag">Écart 0 FCFA</span> · <span class="tag">Exporter (tableur)</span></div></div></div>
-<figcaption><b>P4 · Paiements.</b> Encaissements, reversements aux vendeurs et paiements aux livreurs, rapprochement quotidien. F-41, F-45. Les commandes payées en espèces sont versées au vendeur seulement après reversement du livreur.</figcaption></figure>
+<figure class="wide"><div class="dk"><div class="sd"><div class="lg"><img src="img/logo.png" alt="">Deliver-A</div>
+<div class="it"><svg class="i"><use href="#grid"/></svg>Tableau de bord</div><div class="it"><svg class="i"><use href="#users"/></svg>Partenaires</div><div class="it"><svg class="i"><use href="#wallet"/></svg>Paiements</div><div class="it"><svg class="i"><use href="#cash"/></svg>Espèces</div><div class="it on"><svg class="i"><use href="#sliders"/></svg>Paramètres</div><div class="who">Propriétaire<br>admin@deliver-a.cm</div></div>
+<div class="mn"><h3>Paramètres</h3><div class="sub">Valeurs d'exemple, à confirmer</div>
+<div class="cols" style="grid-template-columns:1.5fr 1fr"><div class="pn"><h4>Zones de livraison</h4><table><tr><th>Zone</th><th>Quartiers</th><th>Délai max.</th><th>Frais</th></tr>
+<tr><td><b>Centre</b></td><td>Akwa, Bonanjo, Bonapriso</td><td><span class="edit">60 min</span></td><td><span class="edit">1 000</span></td></tr>
+<tr><td><b>Proche</b></td><td>Deido, Bali, Bepanda</td><td><span class="edit">75 min</span></td><td><span class="edit">1 200</span></td></tr>
+<tr><td><b>Périphérie</b></td><td>Makepe, Logpom, Kotto</td><td><span class="edit">90 min</span></td><td><span class="edit">1 500</span></td></tr></table></div>
+<div class="pn"><h4>Règles financières</h4><div class="ln"><span class="g">Commission</span><span class="a edit">10 %</span></div><div class="ln"><span class="g">Plafond d'espèces par livreur</span><span class="a edit">50 000</span></div><div class="ln"><span class="g">Reversement des espèces</span><span class="a edit">Le jour même</span></div></div></div>
+<div class="btns" style="max-width:260px;margin-top:16px"><div class="btn sm">Enregistrer</div></div></div></div>
+<figcaption><b>P3 · Paramètres</b>Délai maximum et frais par zone, commission, plafond d'espèces et délai de reversement. Rien n'est écrit en dur dans le code. F-43.</figcaption></figure>
 
-<figure><div class="desk"><div class="bar">Deliver-A · Propriétaire<span class="sp"></span><small>admin</small></div>
-<div class="dtab"><div>Tableau de bord</div><div>Partenaires</div><div>Paiements</div><div class="on">Espèces</div><div>Paramètres</div></div>
-<div class="body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px"><div class="stat"><b>96 200</b><span class="m">espèces détenues par les livreurs (FCFA)</span></div><div class="stat"><b>2</b><span class="m">livreurs en retard de reversement</span></div><div class="stat"><b>0</b><span class="m">écart constaté ce mois-ci</span></div></div>
-<table><tr><th>Livreur</th><th>Solde à reverser</th><th>Plafond</th><th>Plus ancien</th><th>Action</th></tr>
-<tr><td>Jean-Paul K.</td><td>34 600</td><td>50 000</td><td>Hier 17:05 <span class="tag r">En retard</span></td><td><span class="tag">Marquer reversé</span></td></tr>
-<tr><td>Eric Mbarga</td><td>48 900</td><td>50 000</td><td>Hier 12:30 <span class="tag r">En retard</span></td><td><span class="tag">Marquer reversé</span></td></tr>
-<tr><td>Paul Essomba</td><td>12 700</td><td>50 000</td><td>Aujourd'hui 09:50</td><td><span class="tag">Marquer reversé</span></td></tr></table>
-<div class="l" style="margin-top:8px">La part du vendeur d'une commande en espèces n'est versée qu'après reversement. <span class="tag o">Suspendre le livreur</span> <span class="tag">Exporter (tableur)</span></div></div></div>
-<figcaption><b>P5 · Espèces.</b> Qui détient combien, depuis quand, relance des retards de reversement, suspension possible. Valeurs d'exemple.</figcaption></figure>
+<figure class="wide"><div class="dk"><div class="sd"><div class="lg"><img src="img/logo.png" alt="">Deliver-A</div>
+<div class="it"><svg class="i"><use href="#grid"/></svg>Tableau de bord</div><div class="it"><svg class="i"><use href="#users"/></svg>Partenaires</div><div class="it on"><svg class="i"><use href="#wallet"/></svg>Paiements</div><div class="it"><svg class="i"><use href="#cash"/></svg>Espèces</div><div class="it"><svg class="i"><use href="#sliders"/></svg>Paramètres</div><div class="who">Propriétaire<br>admin@deliver-a.cm</div></div>
+<div class="mn"><h3>Paiements</h3><div class="sub">Semaine du 14 au 20 décembre</div>
+<div class="kp"><div><b>1 512 400</b><span>FCFA encaissés</span></div><div><b>1 090 600</b><span>à verser aux vendeurs</span></div><div><b>270 560</b><span>à payer aux livreurs</span></div></div>
+<div class="pn" style="padding:4px 8px"><table><tr><th>Bénéficiaire</th><th>Rôle</th><th>Montant</th><th>Statut</th><th></th></tr>
+<tr><td><b>Boutique Mama Ève</b></td><td>Vendeur</td><td>92 300</td><td><span class="chip ok">Versé</span></td><td></td></tr>
+<tr><td><b>Super U Akwa</b></td><td>Vendeur</td><td>418 900</td><td><span class="chip cash">À verser</span></td><td style="text-align:right"><span class="mini">Verser</span></td></tr>
+<tr><td><b>Épicerie Njoya</b></td><td>Vendeur</td><td>38 200</td><td><span class="chip">Attente des espèces</span></td><td></td></tr>
+<tr><td><b>Jean-Paul K.</b></td><td>Livreur</td><td>31 400</td><td><span class="chip cash">À verser</span></td><td style="text-align:right"><span class="mini">Verser</span></td></tr></table></div>
+<div class="m" style="margin-top:10px">Rapprochement avec le prestataire de paiement : écart de 0 FCFA.</div></div></div>
+<figcaption><b>P4 · Paiements</b>Versements aux vendeurs et paiements aux livreurs. La part d'une commande en espèces n'est versée qu'après le reversement. F-41, F-45.</figcaption></figure>
+
+<figure class="wide"><div class="dk"><div class="sd"><div class="lg"><img src="img/logo.png" alt="">Deliver-A</div>
+<div class="it"><svg class="i"><use href="#grid"/></svg>Tableau de bord</div><div class="it"><svg class="i"><use href="#users"/></svg>Partenaires</div><div class="it"><svg class="i"><use href="#wallet"/></svg>Paiements</div><div class="it on"><svg class="i"><use href="#cash"/></svg>Espèces</div><div class="it"><svg class="i"><use href="#sliders"/></svg>Paramètres</div><div class="who">Propriétaire<br>admin@deliver-a.cm</div></div>
+<div class="mn"><h3>Espèces</h3><div class="sub">Qui détient quoi, et depuis quand</div>
+<div class="kp"><div><b>96 200</b><span>FCFA détenus par les livreurs</span></div><div class="lt"><b>2</b><span>retards de reversement</span></div><div><b>0</b><span>écart ce mois-ci</span></div></div>
+<div class="pn" style="padding:4px 8px"><table><tr><th>Livreur</th><th>À reverser</th><th>Plafond</th><th>Plus ancien</th><th></th></tr>
+<tr><td><b>Jean-Paul K.</b></td><td>34 600</td><td>50 000</td><td>Hier 17:05 <span class="chip late">En retard</span></td><td style="text-align:right"><span class="mini">Marquer reversé</span></td></tr>
+<tr><td><b>Eric Mbarga</b></td><td>48 900</td><td>50 000</td><td>Hier 12:30 <span class="chip late">En retard</span></td><td style="text-align:right"><span class="mini">Marquer reversé</span></td></tr>
+<tr><td><b>Paul Essomba</b></td><td>12 700</td><td>50 000</td><td>Aujourd'hui 09:50</td><td style="text-align:right"><span class="mini">Marquer reversé</span></td></tr></table></div>
+<div class="btns" style="max-width:420px;margin-top:14px"><div class="mini n" style="flex:1;justify-content:center">Suspendre un livreur</div><div class="mini g" style="flex:1;justify-content:center">Exporter (tableur)</div></div></div></div>
+<figcaption><b>P5 · Espèces</b>Le solde de chaque livreur, l'ancienneté, les retards de reversement. Valeurs d'exemple.</figcaption></figure>
 </div></section>
 
 <section id="etude"><h2>Étude de l'existant</h2><p class="lead">Ce que font les services de livraison présents ou comparables à Douala, et ce que j'en ai retenu pour Deliver-A. Sources consultées le 22 décembre 2026 ; ce qui n'a pas pu être confirmé est indiqué.</p>
@@ -239,21 +438,34 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <div class="note"><b>Changements faits dans ces maquettes après l'étude :</b> option « Payer à la livraison » et adresse enregistrée (A2) ; mode économie de données (A1) ; sonnerie de commande et usage sur tablette pour le vendeur (V1). Après vos décisions du 22 décembre 2026 : encaissement des espèces par le livreur (L2), caisse du livreur (L4) et suivi des espèces par le propriétaire (P5). Tests utilisateurs encore à faire.</div>
 <div class="note" style="background:var(--r2);border-color:var(--r)"><b>Limite de cette étude :</b> menée à distance sur des pages publiques, sans télécharger ni tester les applications, et sans données de marché (prix, parts de marché, avis). À compléter en installant Spreeloop Place, Partner et Courier pour comparer les écrans réels.</div></section>
 
-<section id="regles"><h2>Règles de conception</h2>
-<div class="row" style="gap:12px"><div class="card" style="flex:1;min-width:260px"><h4>Couleurs</h4><div class="m">Bleu nuit #0C142B dominant : barres, boutons, textes forts. Vert vif #00E672 : accent du logo (liserés, étape atteinte, onglet actif). Orange #F08A00 : attention et paiement. Rouge #C0392B : retard, refus.</div></div>
-<div class="card" style="flex:1;min-width:260px"><h4>Mobile d'abord, connexion faible</h4><div class="m">Pages légères, peu d'images, boutons de 44 px minimum, aucune information essentielle uniquement en couleur.</div></div>
-<div class="card" style="flex:1;min-width:260px"><h4>Français, FCFA</h4><div class="m">Montants sans décimale avec séparateur d'espace. Quartiers de Douala et repères d'adresse locaux.</div></div></div>
-<div class="note">À valider avec des vendeurs et livreurs de Douala avant de passer au développement du lot 1 : ordre des étapes de commande, présence du code de remise, rythme des reversements.</div></section>
+<section id="regles"><h2>Charte</h2><p class="lead">Les choix visuels de cette version. Ils sont provisoires, sauf le logo et ses deux couleurs.</p>
+<div class="sws">
+<div><i style="background:#0C142B"></i><b>Nuit</b><span>#0C142B, barres, boutons, texte</span></div>
+<div><i style="background:#00E672"></i><b>Vert vif</b><span>#00E672, temps, onglet actif</span></div>
+<div><i style="background:#EEF1F8"></i><b>Brume</b><span>#EEF1F8, fond des écrans</span></div>
+<div><i style="background:#5B6685"></i><b>Ardoise</b><span>#5B6685, texte secondaire</span></div>
+<div><i style="background:#B85F00"></i><b>Braise</b><span>#B85F00, espèces, attention</span></div>
+<div><i style="background:#C8321D"></i><b>Alerte</b><span>#C8321D, retards, refus</span></div></div>
+<div class="specimen">Bricolage Grotesque</div><div class="m" style="margin-bottom:28px">Une seule famille, graisses 500 à 800. Chiffres de largeur fixe pour les montants.</div>
+<div class="rules">
+<div><h4>Le vert vif signifie le temps</h4><p>Anneau du délai, étape atteinte, onglet actif. Jamais en décoration, jamais sur fond clair : le contraste y est trop faible.</p></div>
+<div><h4>Des lignes, peu de cartes</h4><p>Les listes se lisent en lignes séparées par un filet. Une carte colorée est réservée à une information qui demande une action : espèces, alerte.</p></div>
+<div><h4>Mobile d'abord, connexion faible</h4><p>Pages légères, photos réduites, boutons d'au moins 44 px, aucune information portée par la couleur seule.</p></div>
+<div><h4>Français, FCFA</h4><p>Montants entiers avec espace comme séparateur. Quartiers de Douala et repères d'adresse locaux. Phrases en minuscules, verbes simples.</p></div></div>
+<div class="note">À valider avec des vendeurs et des livreurs de Douala avant le développement : ordre des étapes de commande, code de remise, rythme des reversements.</div></section>
 </main>
 <script>
-// carte schématique réutilisée (acheteur A3 et livreur L2)
-function map(id,courier){const e=document.getElementById(id);
- const roads='<path d="M0 150 L320 120 M0 60 L320 90 M80 0 L110 190 M220 0 L200 190" stroke="#c9d3ec" stroke-width="10" fill="none"/>';
- e.innerHTML=roads+'<path d="M60 150 Q150 110 260 55" stroke="#0c142b" stroke-width="3" stroke-dasharray="6 4" fill="none"/>'
- +'<circle cx="60" cy="150" r="8" fill="#f08a00"/><text x="72" y="168" font-size="11">Vendeur</text>'
- +'<circle cx="260" cy="55" r="8" fill="#c0392b"/><text x="206" y="42" font-size="11">Destination</text>'
- +'<circle cx="'+courier[0]+'" cy="'+courier[1]+'" r="11" fill="#0c142b" stroke="#00e672" stroke-width="3"/><text x="'+(courier[0]-6)+'" y="'+(courier[1]+4)+'" font-size="12">🛵</text>';}
-map('map-a3',[170,100]);map('map-l2',[150,108]);
+function ring(e){var m=+e.dataset.min,M=+e.dataset.max,s=+e.dataset.size||96,w=Math.max(5,s/12),r=s/2-w,c=2*Math.PI*r,f=Math.min(1,m/M),u=e.dataset.unit;
+ e.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'"><circle cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke="#2A3769" stroke-width="'+w+'"/><circle cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke="#00E672" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'" transform="rotate(-90 '+s/2+' '+s/2+')"/></svg><div class="v"><b'+(s<100?' style="font-size:'+Math.round(s/3.2)+'px"':'')+'>'+m+'</b>'+(u?'<span>'+u+'</span>':'')+'</div>';}
+document.querySelectorAll('.ring').forEach(ring);
+function map(id,c){var e=document.getElementById(id);
+ e.innerHTML='<rect width="300" height="150" fill="#E9EDF7"/><path d="M215 0 C240 40 232 90 262 150 L300 150 L300 0Z" fill="#CFE0F3"/>'
+ +'<path d="M0 108 L300 84 M0 44 L300 62 M70 0 L96 150 M176 0 L158 150" stroke="#fff" stroke-width="9" fill="none"/>'
+ +'<path d="M46 112 Q120 90 178 70 T238 36" stroke="#0C142B" stroke-width="4" fill="none" stroke-linecap="round"/>'
+ +'<rect x="38" y="104" width="16" height="16" rx="4" fill="#B85F00"/><text x="22" y="138" font-size="10" font-weight="600" fill="#0C142B">Vendeur</text>'
+ +'<circle cx="238" cy="36" r="8" fill="#C8321D"/><text x="196" y="24" font-size="10" font-weight="600" fill="#0C142B">Destination</text>'
+ +'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="#0C142B" stroke="#00E672" stroke-width="3.5"/>';}
+map('map-a3',[142,84]);map('map-l2',[130,88]);
 </script>
 </body>
 </html>
