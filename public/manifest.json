@@ -1,0 +1,21 @@
+{
+ "name": "Deliver-A",
+ "short_name": "Deliver-A",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#0c142b",
+ "theme_color": "#0c142b",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "img/logo-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

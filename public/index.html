@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deliver-A</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c142b">
 <style>
 :root{--g:#0b7a4b;--g2:#e8f5ee;--o:#f08a00;--r:#c0392b;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#f5f7f9}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:var(--bg)}
-header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font-size:18px;margin:0;flex:1}header span{font-size:13px;opacity:.9}
+header{background:#0c142b;border-bottom:3px solid #00e672;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1;display:flex;align-items:center;gap:10px}header h1 img{width:32px;height:32px}header span{font-size:13px;opacity:.9}
 main{max-width:980px;margin:0 auto;padding:16px}
 .card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:14px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -28,7 +31,7 @@ svg.map{width:100%;height:230px;background:#eaf3ee;border:1px solid var(--b);bor
 </style>
 </head>
 <body>
-<header><h1>🛵 Deliver-A</h1><span id="who"></span><button class="sec" id="out" hidden>Déconnexion</button></header>
+<header><h1><img src="img/logo-64.png" alt="Logo">Deliver-A</h1><span id="who"></span><button class="sec" id="out" hidden>Déconnexion</button></header>
 <main id="app"></main>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

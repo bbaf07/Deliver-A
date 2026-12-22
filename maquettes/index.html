@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deliver-A — Maquettes (phase 1)</title>
+<link rel="icon" href="img/logo.png">
 <style>
-:root{--g:#0b7a4b;--g2:#e8f5ee;--o:#f08a00;--o2:#fff3df;--r:#c0392b;--r2:#fdecea;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#f5f7f9}
+:root{--g:#0b7a4b;--navy:#0c142b;--lime:#00e672;--g2:#e8f5ee;--o:#f08a00;--o2:#fff3df;--r:#c0392b;--r2:#fdecea;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#f5f7f9}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:#eceff2}
-.top{background:var(--g);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:5}
-.top h1{margin:0 0 8px;font-size:18px}.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top{background:var(--navy);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:5}
+.top h1{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px}.top h1 img{width:34px;height:34px}.top a:hover{border-color:var(--lime)}.top nav{display:flex;gap:6px;flex-wrap:wrap}
 .top a{color:#fff;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;font-size:14px}
 .top a:hover{background:rgba(255,255,255,.18)}
 main{max-width:1180px;margin:0 auto;padding:20px}
@@ -19,7 +20,7 @@ figure{margin:0}figcaption{font-size:13px;color:var(--m);margin-top:8px;max-widt
 /* téléphone */
 .phone{width:340px;height:680px;background:#fff;border-radius:28px;border:8px solid #1d2733;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .desk{width:720px;height:460px;background:#fff;border-radius:10px;border:2px solid #1d2733;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,.14)}
-.bar{background:var(--g);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;font-weight:600}
+.bar{background:var(--navy);border-bottom:3px solid var(--lime);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;font-weight:600}
 .bar small{font-weight:400;opacity:.85}.sp{flex:1}
 .body{flex:1;overflow:hidden;padding:12px;background:var(--bg)}
 .tabs{display:flex;border-top:1px solid var(--b);background:#fff}
@@ -50,7 +51,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 </style>
 </head>
 <body>
-<div class="top"><h1>🛵 Deliver-A — Maquettes · phase 1</h1>
+<div class="top"><h1><img src="img/logo.png" alt="Logo Deliver-A">Deliver-A — Maquettes · phase 1</h1>
 <nav><a href="#parcours">Parcours</a><a href="#acces">Connexion</a><a href="#acheteur">Acheteur</a><a href="#vendeur">Vendeur</a><a href="#livreur">Livreur</a><a href="#proprio">Propriétaire</a><a href="#etude">Étude de l'existant</a><a href="#regles">Règles de conception</a></nav></div>
 <main>
 
@@ -60,7 +61,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 
 <section id="acces"><h2>Connexion et inscription</h2><p class="lead">Commun aux trois rôles mobiles. Le propriétaire utilise un accès séparé.</p>
 <div class="row">
-<figure><div class="phone"><div class="bar">🛵 Deliver-A</div><div class="body">
+<figure><div class="phone"><div class="bar"><img src="img/logo.png" alt="" width="24" height="24" style="border-radius:6px">Deliver-A</div><div class="body">
 <h3 style="margin:6px 0 2px">Bienvenue</h3><div class="m" style="margin-bottom:10px">Livré en moins de 60 min à Douala</div>
 <div class="l">Téléphone ou email</div><div class="in">6 90 00 00 00</div><div class="l">Mot de passe</div><div class="in">••••••••</div>
 <div class="btn" style="margin:12px 0 8px">Se connecter</div><div class="btn s">Créer un compte</div>
@@ -214,7 +215,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <div class="note" style="background:var(--r2);border-color:var(--r)"><b>Limite de cette étude :</b> menée à distance sur des pages publiques, sans télécharger ni tester les applications, et sans données de marché (prix, parts de marché, avis). À compléter en installant Spreeloop Place, Partner et Courier pour comparer les écrans réels.</div></section>
 
 <section id="regles"><h2>Règles de conception</h2>
-<div class="row" style="gap:12px"><div class="card" style="flex:1;min-width:260px"><h4>Couleurs</h4><div class="m">Vert #0B7A4B : action principale. Orange #F08A00 : attention et paiement. Rouge #C0392B : retard, refus.</div></div>
+<div class="row" style="gap:12px"><div class="card" style="flex:1;min-width:260px"><h4>Couleurs</h4><div class="m">Bleu nuit #0C142B (barres, logo) et vert vif #00E672 (accent du logo). Vert #0B7A4B : boutons d'action (contraste du texte blanc). Orange #F08A00 : attention et paiement. Rouge #C0392B : retard, refus.</div></div>
 <div class="card" style="flex:1;min-width:260px"><h4>Mobile d'abord, connexion faible</h4><div class="m">Pages légères, peu d'images, boutons de 44 px minimum, aucune information essentielle uniquement en couleur.</div></div>
 <div class="card" style="flex:1;min-width:260px"><h4>Français, FCFA</h4><div class="m">Montants sans décimale avec séparateur d'espace. Quartiers de Douala et repères d'adresse locaux.</div></div></div>
 <div class="note">À valider avec des vendeurs et livreurs de Douala avant de passer au développement du lot 1 : ordre des étapes de commande, présence du code de remise, rythme des reversements.</div></section>

@@ -131,7 +131,7 @@ const routes = {
 function login(u) { const t = crypto.randomBytes(24).toString('hex'); db.sessions[t] = { uid: u.id, at: Date.now() }; save(); return { token: t, user: pub(u) }; }
 const compiled = Object.entries(routes).map(([k, fn]) => { const [method, p] = k.split(' '); const keys = [];
   const re = new RegExp('^' + p.replace(/:(\w+)/g, (_, n) => (keys.push(n), '([^/]+)')) + '$'); return { method, re, keys, fn }; });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
