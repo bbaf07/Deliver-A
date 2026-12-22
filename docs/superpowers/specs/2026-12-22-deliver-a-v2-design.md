@@ -1,0 +1,148 @@
+# Deliver-A v2 — conception (approche B : Supabase + site installable)
+
+Statut : **à approuver**. Branche : `v2`. Date : 22 décembre 2026.
+
+## 1. Intention et pourquoi
+
+Faire passer Deliver-A du prototype (fichier JSON, paiement simulé) à une plateforme
+utilisable en **pilote réel dans 2 à 3 quartiers de Douala** (Akwa, Bonanjo, Bonapriso),
+avec le moins de travail possible. Le plan de projet initial reste la base : quatre rôles
+(vendeur, acheteur, livreur, propriétaire), commande et paiement en ligne, suivi du livreur,
+délai maximum, statistiques et suivi des performances.
+
+L'étude de l'existant montre que **Spreeloop** offre déjà à Douala trois applications
+équivalentes (acheteur, commerçant, livreur) avec mobile money et suivi. Deliver-A ne gagnera
+pas sur les fonctions de base : il se différencie par (1) les **supermarchés, hypermarchés et
+détaillants** (import de catalogue en masse), (2) un **délai maximum garanti par zone**
+avec alerte de retard, (3) un **tableau de bord propriétaire** complet (encaissements,
+reversements, qualité de service). *Ce positionnement est ma proposition ; il n'a pas été validé.*
+
+## 2. Objectifs, non-objectifs, contre-objectifs
+
+**Objectifs (pilote)**
+- Parcours complet réel : inscription, catalogue, commande, paiement, validation vendeur,
+  livraison avec suivi, code de remise, statistiques.
+- Paiement en ligne réel (mobile money) et paiement à la livraison avec plafond.
+- Délai maximum par zone, retards détectés et visibles du propriétaire.
+- Fonctionner correctement sur Android d'entrée de gamme et connexion faible.
+
+**Non-objectifs (v2)**
+- Applications natives dans les magasins ; livraison hors Douala ; fidélité et promotions ;
+  attribution automatique au livreur le plus proche (prévue ensuite) ; plusieurs langues
+  (français seulement).
+
+**Contre-objectifs (échec même si ça « marche »)**
+- Un paiement confirmé sans commande, ou une commande livrée non payée sans trace.
+- Un utilisateur qui voit les commandes ou données d'un autre.
+- Une application inutilisable sans bonne connexion.
+
+## 3. Approches envisagées
+
+| | Approche | Compromis |
+|---|---|---|
+| A | API Node.js et PostgreSQL gérés par l'équipe | Contrôle total, mais authentification, temps réel et files à construire |
+| **B** | **Supabase (PostgreSQL, Auth, Realtime, Edge Functions, Storage) + site installable** | Le plus rapide pour un pilote ; schéma en SQL standard donc migrable ; dépendance à un service |
+| C | Trois applications natives | Meilleure expérience, trois fois plus de travail, passage par les magasins |
+
+**Choix de l'utilisateur : B** (décision du 22 décembre 2026).
+
+## 4. Architecture
+
+- **Client :** un site installable (PWA) en TypeScript. *Mon choix : React avec Vite et
+  l'extension PWA* ; un seul code pour acheteur, vendeur, livreur ; tableau de bord propriétaire
+  sur ordinateur dans la même base de code. Carte : MapLibre avec OpenStreetMap.
+- **Base :** PostgreSQL de Supabase. Toutes les règles d'accès sont des politiques **RLS**
+  (Row Level Security) sur chaque table ; le client n'utilise jamais la clé secrète.
+- **Logique serveur :** fonctions SQL (`security definer`) pour les transitions de commande ;
+  **Edge Functions** pour le paiement et les notifications.
+- **Temps réel :** statut des commandes par *Postgres Changes* (filtré par RLS, suffisant
+  pour un pilote) ; **position du livreur par Broadcast**, un canal par commande.
+  La documentation Supabase recommande Broadcast pour la montée en charge, car Postgres Changes
+  vérifie les droits de chaque abonné pour chaque changement.
+- **Stockage :** photos produits dans Storage, réduites à l'envoi (taille maximale et miniatures).
+- **Tâche planifiée :** marquer les commandes en retard et alerter (extension `pg_cron` ou
+  fonction planifiée ; *à confirmer à l'implémentation*).
+- **Environnements :** deux projets Supabase (développement, production), migrations SQL
+  versionnées dans le dépôt.
+
+## 5. Connexion
+
+Connexion par **téléphone avec code SMS** (OTP). La documentation Supabase prend en charge
+nativement Twilio, Twilio Verify, MessageBird, Textlocal et Vonage, avec code de 6 chiffres
+valable 60 secondes par défaut. Pour un fournisseur local, Supabase propose un **hook « Send SMS »**
+qui appelle une Edge Function. *Risque : la qualité d'acheminement des SMS vers les opérateurs
+camerounais n'est pas vérifiée ; il faut l'essayer en premier.* Repli prévu : email et mot de passe.
+
+Rôles : table `profiles(role)` avec `vendeur`, `acheteur`, `livreur`, `proprietaire`.
+Vendeurs et livreurs ont un statut `en_attente` jusqu'à validation par le propriétaire.
+
+## 6. Données (principales tables)
+
+`profiles`, `vendors`, `couriers`, `products`, `orders`, `order_items`, `order_events`,
+`payments`, `cash_collections`, `payouts`, `courier_locations` (dernière position seulement),
+`zones` (polygone, délai maximum, frais), `settings` (commission), `audit_log`.
+Montants en **entiers FCFA**. Prix et noms copiés dans `order_items` à l'achat.
+Index sur clés étrangères ; un seul schéma `public` avec RLS partout.
+
+## 7. Commande, paiement, livraison
+
+**États :** `en_attente → validee → prete → en_livraison → livree`, plus `annulee`.
+Le client ne modifie jamais le statut directement : il appelle des fonctions
+(`valider`, `refuser`, `preparer`, `prendre`, `livrer`) qui vérifient le rôle, la propriété
+et l'état, puis écrivent le changement et son événement dans une seule transaction.
+« Prendre » est atomique : un seul livreur obtient la course.
+
+**Paiement en ligne :** une Edge Function crée la demande de paiement chez le prestataire ;
+une seconde Edge Function reçoit le **webhook** (déployée sans vérification de jeton Supabase,
+car le prestataire n'envoie pas de jeton) et **vérifie la signature du prestataire** avant
+de passer le paiement à « payé » et la commande à `en_attente`. Une référence unique par
+tentative garantit l'idempotence. Rapprochement quotidien avec le relevé du prestataire.
+
+**Paiement à la livraison :** autorisé sous un plafond (valeur à fixer) ; le livreur
+enregistre l'encaissement des espèces (`cash_collections`) à la remise, avec le code de remise.
+
+**Remise :** code à 4 chiffres affiché à l'acheteur et exigé du livreur.
+**Annulation par refus :** remboursement automatique, stock restitué.
+
+## 8. Écrans
+
+Les 14 écrans de `maquettes/index.html` servent de référence, avec les ajustements issus
+de l'étude (paiement à la livraison, adresse enregistrée, économie de données, sonnerie vendeur).
+
+## 9. Performance et connexion faible
+
+Photos réduites ; pages légères ; états de chargement et d'erreur explicites ; reprise
+automatique de la position du livreur ; mode économie de données sans image.
+Pas d'écriture hors ligne complexe en v2 : les actions critiques exigent la connexion.
+
+## 10. Sécurité
+
+RLS sur toutes les tables, testée ; clé secrète seulement dans les Edge Functions ;
+secrets du prestataire dans les variables d'environnement Supabase ; journal d'audit ;
+limitation des essais de connexion et de l'envoi de SMS ; aucune donnée de carte stockée.
+Revue de sécurité avant le pilote.
+
+## 11. Tests
+
+Développement piloté par les tests : tests SQL des politiques RLS et des transitions de
+commande ; tests des Edge Functions de paiement (signature valide, invalide, doublon) ;
+parcours de bout en bout avec navigateur (acheteur → vendeur → livreur → propriétaire)
+en reprenant le scénario de `test.js`.
+
+## 12. Décisions qui sont les miennes (à contester)
+
+- React, Vite et PWA ; MapLibre et OpenStreetMap.
+- Connexion par SMS avec repli email ; Broadcast pour la position du livreur.
+- Statut de commande par Postgres Changes pour le pilote.
+- Une seule base de code pour les quatre rôles.
+- Positionnement (supermarchés, délai garanti, tableau de bord).
+
+## 13. Laissé à l'équipe qui construit
+
+Choix du prestataire de paiement et de SMS (après essai), région Supabase (à mesurer depuis
+Douala), valeurs de zone, délai, frais et plafond d'espèces, design visuel final.
+
+## 14. Questions encore ouvertes pour le propriétaire
+
+1. Les livreurs encaissent-ils les espèces eux-mêmes, puis les reversent-ils ?
+2. Connexion par SMS dès le pilote (coût par SMS) ou email et mot de passe d'abord ?
