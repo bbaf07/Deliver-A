@@ -51,7 +51,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 </head>
 <body>
 <div class="top"><h1>🛵 Deliver-A — Maquettes · phase 1</h1>
-<nav><a href="#parcours">Parcours</a><a href="#acces">Connexion</a><a href="#acheteur">Acheteur</a><a href="#vendeur">Vendeur</a><a href="#livreur">Livreur</a><a href="#proprio">Propriétaire</a><a href="#regles">Règles de conception</a></nav></div>
+<nav><a href="#parcours">Parcours</a><a href="#acces">Connexion</a><a href="#acheteur">Acheteur</a><a href="#vendeur">Vendeur</a><a href="#livreur">Livreur</a><a href="#proprio">Propriétaire</a><a href="#etude">Étude de l'existant</a><a href="#regles">Règles de conception</a></nav></div>
 <main>
 
 <section id="parcours"><h2>Parcours d'une commande</h2><p class="lead">Du clic de l'acheteur à la livraison, avec l'écran de chaque rôle à chaque étape.</p>
@@ -78,7 +78,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <section id="acheteur"><h2>Acheteur</h2><p class="lead">Commander sans se déplacer ni faire la queue, et voir où est le livreur.</p>
 <div class="row">
 <figure><div class="phone"><div class="bar">Akwa ▾<span class="sp"></span><small>🛒 3</small></div><div class="body">
-<div class="in">🔍 Rechercher un produit…</div>
+<div class="in" style="margin-bottom:4px">🔍 Rechercher un produit…</div><div class="m" style="margin-bottom:6px">📶 Mode économie de données : photos réduites</div>
 <div class="btns" style="margin-bottom:8px"><span class="tag">Tout</span><span class="tag o">Épicerie</span><span class="tag o">Boissons</span><span class="tag o">Maison</span></div>
 <div class="grid2">
 <div class="prod"><div class="ph"></div><h4 style="margin:0;font-size:13px">Riz 5 kg</h4><div class="m">Super U Akwa</div><b style="font-size:13px">4 500 FCFA</b><div class="btn" style="margin-top:6px;padding:6px;font-size:12px">Ajouter</div></div>
@@ -91,9 +91,10 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <figure><div class="phone"><div class="bar">← Panier et paiement</div><div class="body">
 <div class="card"><div class="line"><span>2× Riz 5 kg</span><span>9 000</span></div><div class="line"><span>1× Huile 1 L</span><span>1 800</span></div><div class="line"><span>Livraison</span><span>1 000</span></div><div class="line t"><span>Total</span><span>11 800 FCFA</span></div></div>
 <div class="eta">⏱ Livraison en 60 min maximum</div>
-<div class="l">Quartier</div><div class="in">Bonapriso ▾</div><div class="l">Repère</div><div class="in">Face pharmacie du carrefour</div>
+<div class="l">Adresse enregistrée</div><div class="in">🏠 Domicile · Bonapriso ▾</div><div class="l">Repère</div><div class="in">Face pharmacie du carrefour</div>
 <div class="l">Payer avec</div><div class="btns" style="margin-bottom:8px"><div class="btn">Orange Money</div><div class="btn s">MTN MoMo</div><div class="btn s">Carte</div></div>
-<div class="btn o">Payer 11 800 FCFA</div><div class="m" style="text-align:center;margin-top:6px">Remboursé automatiquement si le vendeur refuse.</div></div></div>
+<div class="btn s" style="margin-bottom:8px">Payer à la livraison (espèces ou mobile money)</div>
+<div class="btn o">Confirmer 11 800 FCFA</div><div class="m" style="text-align:center;margin-top:6px">Remboursé automatiquement si le vendeur refuse.</div></div></div>
 <figcaption><b>A2 · Paiement.</b> Total, frais et délai maximum visibles <u>avant</u> de payer. F-22, F-23, F-24.</figcaption></figure>
 
 <figure><div class="phone"><div class="bar">← Commande 4F2A<span class="sp"></span><small>En livraison</small></div><div class="body">
@@ -108,6 +109,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <section id="vendeur"><h2>Vendeur</h2><p class="lead">Valider vite, gérer ses produits et ses prix, voir ce qu'il touche. Écrans mobiles ; les supermarchés utilisent aussi la version ordinateur.</p>
 <div class="row">
 <figure><div class="phone"><div class="bar">Boutique Mama Ève<span class="sp"></span><small>🔔 2</small></div><div class="body">
+<div class="m" style="margin-bottom:6px">🔔 Sonnerie à chaque nouvelle commande · utilisable sur tablette</div>
 <div class="card" style="border-color:var(--o)"><div style="display:flex;justify-content:space-between"><h4>Commande 4F2A · 11 800</h4><span class="tag o">Nouvelle · payée</span></div><div class="m">2× Riz 5 kg, 1× Huile 1 L → Bonapriso</div><div class="m">Reçue il y a 2 min</div><div class="btns" style="margin-top:6px"><div class="btn">Valider</div><div class="btn r">Refuser</div></div></div>
 <div class="card"><div style="display:flex;justify-content:space-between"><h4>Commande 3B91 · 4 500</h4><span class="tag">Validée</span></div><div class="m">1× Riz 5 kg → Akwa</div><div class="btn o" style="margin-top:6px">Mettre à disposition</div></div>
 <div class="card"><div style="display:flex;justify-content:space-between"><h4>Commande 2C07 · 1 800</h4><span class="tag">Prête</span></div><div class="m">Le livreur arrive dans 5 min</div></div></div>
@@ -199,6 +201,17 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <div class="l" style="margin-top:8px">Rapprochement avec le prestataire de paiement : <span class="tag">Écart 0 FCFA</span> · <span class="tag">Exporter (tableur)</span></div></div></div>
 <figcaption><b>P4 · Paiements.</b> Encaissements, reversements aux vendeurs et paiements aux livreurs, rapprochement quotidien. F-41, F-45.</figcaption></figure>
 </div></section>
+
+<section id="etude"><h2>Étude de l'existant</h2><p class="lead">Ce que font les services de livraison présents ou comparables à Douala, et ce que j'en ai retenu pour Deliver-A. Sources consultées le 22 décembre 2026 ; ce qui n'a pas pu être confirmé est indiqué.</p>
+<table style="font-size:13px"><tr><th>Service</th><th>Ce que j'ai constaté</th><th>Ce que Deliver-A en retient</th></tr>
+<tr><td><b>Spreeloop</b> (Douala)</td><td>Trois applications liées : <i>Place</i> (acheteur), <i>Partner</i> (commerçant : menus, commandes, revenus) et <i>Courier</i> (livreur : courses, itinéraires, gains). Conçues pour une connexion mobile intermittente, MTN MoMo et Orange Money, français d'abord. Suivi en temps réel. Active à Douala depuis 2021 d'après leur site.</td><td><b>Concurrent direct, même architecture que la nôtre.</b> Ne pas s'y comparer sur les fonctions de base : se différencier (supermarchés et hypermarchés, délai maximum garanti, tableau de bord propriétaire). Reprendre les exigences de connexion faible et de mobile money.</td></tr>
+<tr><td><b>Jumia</b> (Cameroun)</td><td>Jumia a fermé ses activités au Cameroun en novembre 2019 (Trendtype). Jumia Food, son service de livraison de repas, a aussi été arrêté d'après des publications publiques ; je n'ai pas vérifié la date exacte.</td><td>Un acteur international peut se retirer faute de rentabilité : prévoir un modèle de coûts réaliste (commission, frais de livraison) avant d'étendre.</td></tr>
+<tr><td><b>Potolo</b></td><td>Application « tout-en-un » (repas, courses, supermarché, boutiques, courses en voiture). Commande aussi par navigateur sans téléchargement, suivi sur carte, adresses enregistrées, recommande en un clic, frais de livraison affichés avant de confirmer, carte ou espèces à la livraison, tableau de bord pour les partenaires. Sa présence à Douala n'est pas confirmée.</td><td>Commande sans installation (notre site installable le permet), adresses enregistrées, recommande en un clic, frais affichés avant de payer, espèces à la livraison.</td></tr>
+<tr><td><b>Livraison informelle</b> (Facebook, WhatsApp)</td><td>De nombreux livreurs à Douala, Yaoundé et Bafoussam proposent la livraison par groupes Facebook et WhatsApp, avec <b>paiement à la livraison</b>.</td><td>Le paiement à la livraison est une habitude locale forte : l'offrir, avec une limite de montant pour limiter le risque. Prévoir un partage du suivi par WhatsApp.</td></tr>
+<tr><td><b>Paiement mobile</b></td><td>Des passerelles locales (par exemple MooniePay, Djomy) proposent MTN MoMo et Orange Money au Cameroun par API ou lien de paiement.</td><td>Confirme la faisabilité du paiement en ligne. Choix du prestataire et de ses frais à valider (document technique).</td></tr>
+<tr><td><b>Glovo, Yango Deli</b></td><td>Très cités par des restaurants, mais les publications retrouvées concernent la Côte d'Ivoire. Leur présence à Douala n'est pas confirmée.</td><td>Aucune conclusion tirée pour Douala.</td></tr></table>
+<div class="note"><b>Changements faits dans ces maquettes après l'étude :</b> option « Payer à la livraison » et adresse enregistrée (A2) ; mode économie de données (A1) ; sonnerie de commande et usage sur tablette pour le vendeur (V1). Tests utilisateurs encore à faire.</div>
+<div class="note" style="background:var(--r2);border-color:var(--r)"><b>Limite de cette étude :</b> menée à distance sur des pages publiques, sans télécharger ni tester les applications, et sans données de marché (prix, parts de marché, avis). À compléter en installant Spreeloop Place, Partner et Courier pour comparer les écrans réels.</div></section>
 
 <section id="regles"><h2>Règles de conception</h2>
 <div class="row" style="gap:12px"><div class="card" style="flex:1;min-width:260px"><h4>Couleurs</h4><div class="m">Vert #0B7A4B : action principale. Orange #F08A00 : attention et paiement. Rouge #C0392B : retard, refus.</div></div>
