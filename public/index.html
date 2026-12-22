@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOUALA DELIVERY</title>
+<style>
+:root{--g:#0b7a4b;--g2:#e8f5ee;--o:#f08a00;--r:#c0392b;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#f5f7f9}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:var(--bg)}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}header span{font-size:13px;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
+label{display:block;font-size:13px;color:var(--m);margin:8px 0 2px}
+input,select{width:100%;padding:8px;border:1px solid var(--b);border-radius:6px;font:inherit}
+button{background:var(--g);color:#fff;border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+button.sec{background:#fff;color:var(--g);border:1px solid var(--g)}button.red{background:var(--r)}button.or{background:var(--o)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}.muted{color:var(--m);font-size:13px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--g2);color:var(--g)}
+.tag.late{background:#fdecea;color:var(--r)}.tag.w{background:#fff3df;color:#a35f00}
+.stat{font-size:24px;font-weight:700}.err{color:var(--r);margin:8px 0}
+nav.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}nav.tabs button{background:#fff;color:var(--t);border:1px solid var(--b)}
+nav.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+svg.map{width:100%;height:230px;background:#eaf3ee;border:1px solid var(--b);border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>🛵 DOUALA DELIVERY</h1><span id="who"></span><button class="sec" id="out" hidden>Déconnexion</button></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa=n=>new Intl.NumberFormat('fr-FR').format(n)+' FCFA';
+const ST={en_attente:'En attente du vendeur',validee:'Validée',prete:'Prête (à récupérer)',en_livraison:'En livraison',livree:'Livrée',annulee:'Annulée'};
+const PAY={orange_money:'Orange Money',mtn_momo:'MTN MoMo',carte:'Carte bancaire'};
+let S={token:localStorage.token||null,user:null,cfg:null,tab:null,cart:{},timer:null,err:''};
+async function api(m,p,b){const r=await fetch('/api'+p,{method:m,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&S.token){logout();}throw new Error(j.error||'Erreur');}return j;}
+function logout(){localStorage.removeItem('token');S.token=null;S.user=null;clearInterval(S.timer);render();}
+$('#out').onclick=logout;
+async function boot(){S.cfg=await api('GET','/config');if(S.token){try{S.user=(await api('GET','/me')).user}catch{}}render();}
+function render(){clearInterval(S.timer);$('#who').textContent=S.user?`${S.user.name} · ${S.user.role}`:'';$('#out').hidden=!S.user;
+  if(!S.user)return authView();({acheteur:buyerView,vendeur:vendorView,livreur:courierView,proprietaire:ownerView})[S.user.role]();}
+const qopts=sel=>S.cfg.quartiers.map(q=>`<option ${q===sel?'selected':''}>${q}</option>`).join('');
+function authView(){
+  $('#app').innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="card"><h2>Connexion</h2><form id="lf"><label>Email</label><input name="email" type="email" required><label>Mot de passe</label><input name="password" type="password" required>
+  <p class="err" id="le"></p><button>Se connecter</button></form></div>
+  <div class="card"><h2>Créer un compte</h2><form id="rf"><label>Nom</label><input name="name" required><label>Email</label><input name="email" type="email" required>
+  <label>Téléphone</label><input name="phone"><label>Mot de passe (6 car. min)</label><input name="password" type="password" minlength="6" required>
+  <label>Je suis</label><select name="role"><option value="acheteur">Acheteur</option><option value="vendeur">Vendeur</option><option value="livreur">Livreur</option></select>
+  <label>Mon quartier</label><select name="quartier">${qopts('Akwa')}</select><p class="err" id="re"></p><button>Créer mon compte</button></form></div></div>
+  <p class="muted">Livraison garantie en moins de ${S.cfg.slaMin} minutes · Paiement en ligne · Suivi du livreur en direct</p>`;
+  const go=(f,path,eid)=>$(f).onsubmit=async e=>{e.preventDefault();try{const r=await api('POST',path,Object.fromEntries(new FormData(e.target)));S.token=r.token;localStorage.token=r.token;S.user=r.user;render();}catch(x){$(eid).textContent=x.message}};
+  go('#lf','/login','#le');go('#rf','/register','#re');}
+function poll(fn,ms=4000){fn();S.timer=setInterval(fn,ms)}
+const act=(id,a,extra)=>api('POST',`/orders/${id}/${a}`,extra);
+function mapSvg(o){const pts=[o.vendorPos,o.destPos,o.courierPos].filter(Boolean),cfg=S.cfg.coords,all=Object.values(cfg);
+  const la=all.map(p=>p[0]),ln=all.map(p=>p[1]),mnA=Math.min(...la),mxA=Math.max(...la),mnN=Math.min(...ln),mxN=Math.max(...ln);
+  const xy=p=>[30+(p[1]-mnN)/(mxN-mnN)*540,200-(p[0]-mnA)/(mxA-mnA)*170];
+  const dot=(p,c,l,r=7)=>{if(!p)return'';const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><text x="${x+10}" y="${y+4}" font-size="12">${esc(l)}</text>`};
+  const q=Object.entries(cfg).map(([n,p])=>{const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="2" fill="#9aa8b5"/><text x="${x+4}" y="${y-4}" font-size="9" fill="#8a97a3">${n}</text>`}).join('');
+  return`<svg class="map" viewBox="0 0 600 230">${q}${dot(o.vendorPos,'#f08a00','Vendeur')}${dot(o.destPos,'#c0392b','Destination')}${dot(o.courierPos,'#0b7a4b','🛵 Livreur',9)}</svg>`;}
+const orderCard=(o,btns='',map=false)=>`<div class="card"><div class="row"><h3 class="sp">Commande ${esc(o.id.slice(-5))} · ${fcfa(o.total)}</h3><span class="tag ${o.status==='annulee'?'w':''}">${ST[o.status]}</span>${o.late?'<span class="tag late">En retard</span>':''}</div>
+ <div class="muted">${o.items.map(i=>`${i.qty}× ${esc(i.name)}`).join(', ')}</div>
+ <div class="muted">Vendeur : ${esc(o.vendorName)} (${esc(o.pickup)}) → ${esc(o.quartier)}${o.address?`, ${esc(o.address)}`:''} · Acheteur : ${esc(o.buyerName)} ${esc(o.buyerPhone||'')}</div>
+ <div class="muted">Paiement ${PAY[o.payment.method]} · ${o.payment.status==='paye'?'payé':'remboursé'} (${esc(o.payment.ref)})${o.courierName?` · Livreur : ${esc(o.courierName)}`:''}</div>
+ ${map&&o.status==='en_livraison'?mapSvg(o):''}<div class="row" style="margin-top:8px">${btns}</div></div>`;
+
+/* ---------- ACHETEUR ---------- */
+function buyerView(){S.tab=S.tab||'boutique';
+  $('#app').innerHTML=`<nav class="tabs"><button data-t="boutique">Boutique</button><button data-t="commandes">Mes commandes</button></nav><div id="v"></div>`;
+  document.querySelectorAll('nav.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);b.onclick=()=>{S.tab=b.dataset.t;render()}});
+  S.tab==='boutique'?shop():poll(async()=>{const os=await api('GET','/orders');$('#v').innerHTML=os.length?os.map(o=>orderCard(o,'',true)).join(''):'<p class="muted">Aucune commande.</p>'});}
+async function shop(){const ps=await api('GET','/products');const n=Object.values(S.cart).reduce((s,x)=>s+x,0),pm=Object.fromEntries(ps.map(p=>[p.id,p]));
+  const tot=Object.entries(S.cart).reduce((s,[id,q])=>s+(pm[id]?pm[id].price*q:0),0);
+  $('#v').innerHTML=`<div class="card"><input id="sq" placeholder="Rechercher un produit…"></div><div class="grid" id="pl"></div>
+  <div class="card"><h2>Panier (${n})</h2>${Object.entries(S.cart).filter(([id])=>pm[id]).map(([id,q])=>`<div class="row"><span class="sp">${q}× ${esc(pm[id].name)}</span><span>${fcfa(pm[id].price*q)}</span><button class="sec" data-rm="${id}">−</button></div>`).join('')||'<p class="muted">Vide</p>'}
+  <p><b>Total : ${fcfa(tot)}</b></p>${n?`<label>Quartier de livraison</label><select id="oq">${qopts('Akwa')}</select><label>Adresse / repère</label><input id="oa" placeholder="ex: face pharmacie du carrefour">
+  <label>Paiement en ligne</label><select id="op">${Object.entries(PAY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><p class="muted">Paiement simulé dans cette version MVP.</p><p class="err" id="oe"></p><button id="ok">Payer et commander</button>`:''}</div>`;
+  const draw=t=>$('#pl').innerHTML=ps.filter(p=>p.name.toLowerCase().includes(t.toLowerCase())).map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div>${fcfa(p.price)}</div><div class="muted">${esc(p.vendorName)} · stock ${p.stock}</div><button data-add="${p.id}" ${p.stock<1?'disabled':''}>Ajouter</button></div>`).join('')||'<p class="muted">Aucun produit.</p>';
+  draw('');$('#sq').oninput=e=>{draw(e.target.value);bind()};
+  function bind(){document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.cart[b.dataset.add]=(S.cart[b.dataset.add]||0)+1;shop()})}bind();
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;if(--S.cart[k]<1)delete S.cart[k];shop()});
+  if($('#ok'))$('#ok').onclick=async()=>{try{await api('POST','/orders',{items:Object.entries(S.cart).map(([productId,qty])=>({productId,qty})),quartier:$('#oq').value,address:$('#oa').value,payMethod:$('#op').value});S.cart={};S.tab='commandes';render()}catch(e){$('#oe').textContent=e.message}};}
+
+/* ---------- VENDEUR ---------- */
+function vendorView(){S.tab=S.tab||'commandes';
+  $('#app').innerHTML=`<nav class="tabs"><button data-t="commandes">Commandes</button><button data-t="produits">Produits & prix</button><button data-t="gains">Encaissements</button></nav><div id="v"></div>`;
+  document.querySelectorAll('nav.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);b.onclick=()=>{S.tab=b.dataset.t;render()}});
+  if(S.tab==='commandes')poll(async()=>{const os=await api('GET','/orders');$('#v').innerHTML=os.map(o=>orderCard(o,
+    (o.status==='en_attente'?`<button data-a="valider" data-i="${o.id}">Valider</button><button class="red" data-a="refuser" data-i="${o.id}">Refuser (remboursement)</button>`:'')+(o.status==='validee'?`<button class="or" data-a="preparer" data-i="${o.id}">Mettre à disposition</button>`:''))).join('')||'<p class="muted">Aucune commande.</p>';
+    document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{await act(b.dataset.i,b.dataset.a);render()})});
+  else if(S.tab==='produits')products();else api('GET','/earnings').then(e=>$('#v').innerHTML=`<div class="grid"><div class="card"><div class="stat">${e.orders}</div>commandes payées</div><div class="card"><div class="stat">${fcfa(e.gross)}</div>ventes brutes</div><div class="card"><div class="stat">${fcfa(e.commission)}</div>commission plateforme</div><div class="card"><div class="stat">${fcfa(e.net)}</div>net vendeur</div></div>`);}
+async function products(){const ps=await api('GET','/my/products');
+  $('#v').innerHTML=`<div class="card"><h2>Ajouter un produit</h2><form id="pf" class="row"><input name="name" placeholder="Nom" required style="flex:2"><input name="price" type="number" min="1" placeholder="Prix FCFA" required><input name="stock" type="number" min="0" placeholder="Stock" required><button>Ajouter</button></form><p class="err" id="pe"></p></div>
+  ${ps.map(p=>`<div class="card row"><b class="sp">${esc(p.name)}</b><input data-f="price" data-i="${p.id}" type="number" value="${p.price}" style="width:110px"><input data-f="stock" data-i="${p.id}" type="number" value="${p.stock}" style="width:80px"><button class="sec" data-s="${p.id}">Enregistrer</button><button class="sec" data-t="${p.id}">${p.active?'Masquer':'Afficher'}</button></div>`).join('')}`;
+  $('#pf').onsubmit=async e=>{e.preventDefault();try{await api('POST','/products',Object.fromEntries(new FormData(e.target)));products()}catch(x){$('#pe').textContent=x.message}};
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const i=b.dataset.s,g=f=>document.querySelector(`[data-f=${f}][data-i="${i}"]`).value;try{await api('PUT','/products/'+i,{price:g('price'),stock:g('stock')});products()}catch(x){alert(x.message)}});
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{const p=ps.find(p=>p.id===b.dataset.t);await api('PUT','/products/'+p.id,{active:!p.active});products()});}
+
+/* ---------- LIVREUR ---------- */
+function courierView(){poll(async()=>{const os=await api('GET','/orders');
+  $('#app').innerHTML=`<h2>Livraisons</h2>`+(os.map(o=>orderCard(o,
+    o.status==='prete'?`<button data-a="prendre" data-i="${o.id}">Prendre la course</button>`:
+    o.status==='en_livraison'?`<button class="sec" data-sim="${o.id}">Avancer (simulation GPS)</button><button class="sec" data-gps="${o.id}">Envoyer ma position</button><button data-a="livrer" data-i="${o.id}">Marquer livrée</button>`:'',true)).join('')||'<p class="muted">Aucune course disponible.</p>');
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{await act(b.dataset.i,b.dataset.a);render()});
+  document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=async()=>{const o=os.find(o=>o.id===b.dataset.sim),[a,c]=o.courierPos,[d,e]=o.destPos;await act(o.id,'position',{lat:a+(d-a)*.3,lng:c+(e-c)*.3});render()});
+  document.querySelectorAll('[data-gps]').forEach(b=>b.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(async p=>{await act(b.dataset.gps,'position',{lat:p.coords.latitude,lng:p.coords.longitude});render()},()=>alert('Position indisponible')):alert('GPS non supporté'));
+},5000)}
+
+/* ---------- PROPRIETAIRE ---------- */
+function ownerView(){poll(async()=>{const [s,os]=await Promise.all([api('GET','/stats'),api('GET','/orders')]);const c=(v,l)=>`<div class="card"><div class="stat">${v}</div>${l}</div>`;
+  $('#app').innerHTML=`<h2>Statistiques des livraisons</h2><div class="grid">${c(s.orders,'commandes')}${c(s.delivered,'livrées')}${c(s.inProgress,'en cours')}${c(s.lateNow,'en retard (> '+S.cfg.slaMin+' min)')}
+  ${c(s.onTimeRate==null?'—':s.onTimeRate+' %','livrées dans les délais')}${c(s.avgMinutes==null?'—':s.avgMinutes+' min','délai moyen')}${c(fcfa(s.collected),'paiements encaissés')}${c(fcfa(s.commission),'commissions')}
+  ${c(`${s.users.vendeur} / ${s.users.acheteur} / ${s.users.livreur}`,'vendeurs / acheteurs / livreurs')}</div><h2>Dernières commandes</h2>`+os.slice(0,20).map(o=>orderCard(o)).join('')},6000)}
+boot();
+</script>
+</body>
+</html>
