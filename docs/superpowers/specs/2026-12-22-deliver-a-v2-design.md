@@ -67,11 +67,13 @@ reversements, qualité de service). *Ce positionnement est ma proposition ; il n
 
 ## 5. Connexion
 
-Connexion par **téléphone avec code SMS** (OTP). La documentation Supabase prend en charge
-nativement Twilio, Twilio Verify, MessageBird, Textlocal et Vonage, avec code de 6 chiffres
-valable 60 secondes par défaut. Pour un fournisseur local, Supabase propose un **hook « Send SMS »**
-qui appelle une Edge Function. *Risque : la qualité d'acheminement des SMS vers les opérateurs
-camerounais n'est pas vérifiée ; il faut l'essayer en premier.* Repli prévu : email et mot de passe.
+**Décision du 22 décembre 2026 : email et mot de passe d'abord** (Supabase Auth, confirmation par email).
+Aucun coût par SMS au pilote. Le numéro de téléphone est demandé à l'inscription comme simple
+champ de contact (livreur et acheteur), non vérifié.
+*Plus tard :* connexion par code SMS via le hook « Send SMS » de Supabase (Twilio, MessageBird,
+Vonage ou fournisseur local), après essai d'acheminement vers les opérateurs camerounais.
+*Risque à accepter :* beaucoup d'utilisateurs n'ont pas d'email ; prévoir la création d'un compte
+avec aide d'un agent pour les vendeurs, et limiter les essais de connexion.
 
 Rôles : table `profiles(role)` avec `vendeur`, `acheteur`, `livreur`, `proprietaire`.
 Vendeurs et livreurs ont un statut `en_attente` jusqu'à validation par le propriétaire.
@@ -140,7 +142,7 @@ en reprenant le scénario de `test.js`.
 ## 12. Décisions qui sont les miennes (à contester)
 
 - React, Vite et PWA ; MapLibre et OpenStreetMap.
-- Connexion par SMS avec repli email ; Broadcast pour la position du livreur.
+- Broadcast pour la position du livreur.
 - Statut de commande par Postgres Changes pour le pilote.
 - Une seule base de code pour les quatre rôles.
 - Positionnement (supermarchés, délai garanti, tableau de bord).
@@ -154,4 +156,4 @@ Douala), valeurs de zone, délai, frais et plafond d'espèces, design visuel fin
 
 1. ~~Espèces encaissées par les livreurs ?~~ **Oui** (22 décembre 2026). Reste à décider :
    lieu et délai du reversement, plafond d'espèces détenues, caution éventuelle du livreur.
-2. Connexion par SMS dès le pilote (coût par SMS) ou email et mot de passe d'abord ?
+2. ~~Connexion par SMS ou email ?~~ **Email et mot de passe d'abord** (22 décembre 2026).
