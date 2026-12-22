@@ -6,8 +6,8 @@
 <title>Deliver-A — Maquettes (phase 1)</title>
 <link rel="icon" href="img/logo.png">
 <style>
-:root{--g:#0b7a4b;--navy:#0c142b;--lime:#00e672;--g2:#e8f5ee;--o:#f08a00;--o2:#fff3df;--r:#c0392b;--r2:#fdecea;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#f5f7f9}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:#eceff2}
+:root{--g:#0c142b;--navy:#0c142b;--lime:#00e672;--g2:#e4e8f6;--o:#f08a00;--o2:#fff3df;--r:#c0392b;--r2:#fdecea;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#eef1fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:#dfe5f4}
 .top{background:var(--navy);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:5}
 .top h1{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px}.top h1 img{width:34px;height:34px}.top a:hover{border-color:var(--lime)}.top nav{display:flex;gap:6px;flex-wrap:wrap}
 .top a{color:#fff;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;font-size:14px}
@@ -24,13 +24,13 @@ figure{margin:0}figcaption{font-size:13px;color:var(--m);margin-top:8px;max-widt
 .bar small{font-weight:400;opacity:.85}.sp{flex:1}
 .body{flex:1;overflow:hidden;padding:12px;background:var(--bg)}
 .tabs{display:flex;border-top:1px solid var(--b);background:#fff}
-.tabs div{flex:1;text-align:center;padding:8px 2px;font-size:11px;color:var(--m)}.tabs div.on{color:var(--g);font-weight:700}
+.tabs div{flex:1;text-align:center;padding:8px 2px;font-size:11px;color:var(--m)}.tabs div.on{color:var(--g);font-weight:700;box-shadow:inset 0 3px 0 var(--lime)}
 .tabs div i{display:block;font-style:normal;font-size:18px}
 .card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px}
 .card h4{margin:0 0 2px;font-size:14px}.m{color:var(--m);font-size:12px}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:var(--g2);color:var(--g)}
 .tag.o{background:var(--o2);color:#a35f00}.tag.r{background:var(--r2);color:var(--r)}
-.btn{display:block;text-align:center;background:var(--g);color:#fff;border-radius:8px;padding:10px;font-weight:600;font-size:14px}
+.btn{display:block;text-align:center;background:var(--g);color:#fff;border-bottom:3px solid var(--lime);border-radius:8px;padding:10px;font-weight:600;font-size:14px}
 .btn.s{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.o{background:var(--o)}.btn.r{background:var(--r)}
 .btns{display:flex;gap:6px}.btns .btn{flex:1}
 .in{border:1px solid var(--b);background:#fff;border-radius:8px;padding:9px;color:var(--m);font-size:13px;margin-bottom:8px}
@@ -41,10 +41,10 @@ figure{margin:0}figcaption{font-size:13px;color:var(--m);margin-top:8px;max-widt
 .ph{height:64px;border-radius:6px;background:linear-gradient(135deg,#d9efe3,#f4e2c4);margin-bottom:6px}
 .stat{background:#fff;border:1px solid var(--b);border-radius:8px;padding:8px}.stat b{display:block;font-size:20px}
 .steps{display:flex;justify-content:space-between;margin:8px 0;font-size:10px;color:var(--m)}.steps span{flex:1;text-align:center}
-.steps span:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--b);margin:0 auto 3px}.steps .d:before{background:var(--g)}
-svg.map{width:100%;height:190px;background:#eaf3ee;border:1px solid var(--b);border-radius:8px;display:block}
+.steps span:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--b);margin:0 auto 3px}.steps .d:before{background:var(--lime);box-shadow:0 0 0 2px var(--navy)}
+svg.map{width:100%;height:190px;background:#e3e9f6;border:1px solid var(--b);border-radius:8px;display:block}
 .eta{background:var(--g2);color:var(--g);border-radius:8px;padding:8px;font-weight:600;text-align:center;margin-bottom:8px}
-.dtab{display:flex;gap:0;border-bottom:1px solid var(--b);padding:0 12px;background:#fff}.dtab div{padding:8px 12px;font-size:13px;color:var(--m)}.dtab div.on{color:var(--g);border-bottom:2px solid var(--g);font-weight:700}
+.dtab{display:flex;gap:0;border-bottom:1px solid var(--b);padding:0 12px;background:#fff}.dtab div{padding:8px 12px;font-size:13px;color:var(--m)}.dtab div.on{color:var(--g);border-bottom:3px solid var(--lime);font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--b)}th{color:var(--m);font-weight:600}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.flow span{background:#fff;border:1px solid var(--b);border-radius:8px;padding:6px 10px}.flow i{font-style:normal;color:var(--m)}
 .note{background:var(--o2);border-left:4px solid var(--o);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:14px}
@@ -215,7 +215,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <div class="note" style="background:var(--r2);border-color:var(--r)"><b>Limite de cette étude :</b> menée à distance sur des pages publiques, sans télécharger ni tester les applications, et sans données de marché (prix, parts de marché, avis). À compléter en installant Spreeloop Place, Partner et Courier pour comparer les écrans réels.</div></section>
 
 <section id="regles"><h2>Règles de conception</h2>
-<div class="row" style="gap:12px"><div class="card" style="flex:1;min-width:260px"><h4>Couleurs</h4><div class="m">Bleu nuit #0C142B (barres, logo) et vert vif #00E672 (accent du logo). Vert #0B7A4B : boutons d'action (contraste du texte blanc). Orange #F08A00 : attention et paiement. Rouge #C0392B : retard, refus.</div></div>
+<div class="row" style="gap:12px"><div class="card" style="flex:1;min-width:260px"><h4>Couleurs</h4><div class="m">Bleu nuit #0C142B dominant : barres, boutons, textes forts. Vert vif #00E672 : accent du logo (liserés, étape atteinte, onglet actif). Orange #F08A00 : attention et paiement. Rouge #C0392B : retard, refus.</div></div>
 <div class="card" style="flex:1;min-width:260px"><h4>Mobile d'abord, connexion faible</h4><div class="m">Pages légères, peu d'images, boutons de 44 px minimum, aucune information essentielle uniquement en couleur.</div></div>
 <div class="card" style="flex:1;min-width:260px"><h4>Français, FCFA</h4><div class="m">Montants sans décimale avec séparateur d'espace. Quartiers de Douala et repères d'adresse locaux.</div></div></div>
 <div class="note">À valider avec des vendeurs et livreurs de Douala avant de passer au développement du lot 1 : ordre des étapes de commande, présence du code de remise, rythme des reversements.</div></section>
@@ -223,11 +223,11 @@ table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}th,td{t
 <script>
 // carte schématique réutilisée (acheteur A3 et livreur L2)
 function map(id,courier){const e=document.getElementById(id);
- const roads='<path d="M0 150 L320 120 M0 60 L320 90 M80 0 L110 190 M220 0 L200 190" stroke="#cfdcd4" stroke-width="10" fill="none"/>';
- e.innerHTML=roads+'<path d="M60 150 Q150 110 260 55" stroke="#0b7a4b" stroke-width="3" stroke-dasharray="6 4" fill="none"/>'
+ const roads='<path d="M0 150 L320 120 M0 60 L320 90 M80 0 L110 190 M220 0 L200 190" stroke="#c9d3ec" stroke-width="10" fill="none"/>';
+ e.innerHTML=roads+'<path d="M60 150 Q150 110 260 55" stroke="#0c142b" stroke-width="3" stroke-dasharray="6 4" fill="none"/>'
  +'<circle cx="60" cy="150" r="8" fill="#f08a00"/><text x="72" y="168" font-size="11">Vendeur</text>'
  +'<circle cx="260" cy="55" r="8" fill="#c0392b"/><text x="206" y="42" font-size="11">Destination</text>'
- +'<circle cx="'+courier[0]+'" cy="'+courier[1]+'" r="11" fill="#0b7a4b"/><text x="'+(courier[0]-6)+'" y="'+(courier[1]+4)+'" font-size="12">🛵</text>';}
+ +'<circle cx="'+courier[0]+'" cy="'+courier[1]+'" r="11" fill="#0c142b" stroke="#00e672" stroke-width="3"/><text x="'+(courier[0]-6)+'" y="'+(courier[1]+4)+'" font-size="12">🛵</text>';}
 map('map-a3',[170,100]);map('map-l2',[150,108]);
 </script>
 </body>

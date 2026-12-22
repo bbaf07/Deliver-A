@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0c142b">
 <style>
-:root{--g:#0b7a4b;--g2:#e8f5ee;--o:#f08a00;--r:#c0392b;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#f5f7f9}
+:root{--g:#0c142b;--lime:#00e672;--g2:#e4e8f6;--o:#f08a00;--r:#c0392b;--t:#1d2733;--m:#6b7785;--b:#dfe5ea;--bg:#eef1fa}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--t);background:var(--bg)}
 header{background:#0c142b;border-bottom:3px solid #00e672;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:18px;margin:0;flex:1;display:flex;align-items:center;gap:10px}header h1 img{width:32px;height:32px}header span{font-size:13px;opacity:.9}
@@ -18,7 +18,7 @@ main{max-width:980px;margin:0 auto;padding:16px}
 h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
 label{display:block;font-size:13px;color:var(--m);margin:8px 0 2px}
 input,select{width:100%;padding:8px;border:1px solid var(--b);border-radius:6px;font:inherit}
-button{background:var(--g);color:#fff;border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+button{background:var(--g);color:#fff;border:0;border-bottom:3px solid var(--lime);border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
 button.sec{background:#fff;color:var(--g);border:1px solid var(--g)}button.red{background:var(--r)}button.or{background:var(--o)}
 button:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}.muted{color:var(--m);font-size:13px}
@@ -26,8 +26,8 @@ button:disabled{opacity:.5;cursor:default}
 .tag.late{background:#fdecea;color:var(--r)}.tag.w{background:#fff3df;color:#a35f00}
 .stat{font-size:24px;font-weight:700}.err{color:var(--r);margin:8px 0}
 nav.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}nav.tabs button{background:#fff;color:var(--t);border:1px solid var(--b)}
-nav.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
-svg.map{width:100%;height:230px;background:#eaf3ee;border:1px solid var(--b);border-radius:8px}
+nav.tabs button.on{background:var(--g);color:#fff;border-color:var(--g);border-bottom:3px solid var(--lime)}
+svg.map{width:100%;height:230px;background:#e3e9f6;border:1px solid var(--b);border-radius:8px}
 </style>
 </head>
 <body>
@@ -65,7 +65,7 @@ function mapSvg(o){const pts=[o.vendorPos,o.destPos,o.courierPos].filter(Boolean
   const xy=p=>[30+(p[1]-mnN)/(mxN-mnN)*540,200-(p[0]-mnA)/(mxA-mnA)*170];
   const dot=(p,c,l,r=7)=>{if(!p)return'';const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><text x="${x+10}" y="${y+4}" font-size="12">${esc(l)}</text>`};
   const q=Object.entries(cfg).map(([n,p])=>{const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="2" fill="#9aa8b5"/><text x="${x+4}" y="${y-4}" font-size="9" fill="#8a97a3">${n}</text>`}).join('');
-  return`<svg class="map" viewBox="0 0 600 230">${q}${dot(o.vendorPos,'#f08a00','Vendeur')}${dot(o.destPos,'#c0392b','Destination')}${dot(o.courierPos,'#0b7a4b','🛵 Livreur',9)}</svg>`;}
+  return`<svg class="map" viewBox="0 0 600 230">${q}${dot(o.vendorPos,'#f08a00','Vendeur')}${dot(o.destPos,'#c0392b','Destination')}${dot(o.courierPos,'#0c142b','🛵 Livreur',9)}</svg>`;}
 const orderCard=(o,btns='',map=false)=>`<div class="card"><div class="row"><h3 class="sp">Commande ${esc(o.id.slice(-5))} · ${fcfa(o.total)}</h3><span class="tag ${o.status==='annulee'?'w':''}">${ST[o.status]}</span>${o.late?'<span class="tag late">En retard</span>':''}</div>
  <div class="muted">${o.items.map(i=>`${i.qty}× ${esc(i.name)}`).join(', ')}</div>
  <div class="muted">Vendeur : ${esc(o.vendorName)} (${esc(o.pickup)}) → ${esc(o.quartier)}${o.address?`, ${esc(o.address)}`:''} · Acheteur : ${esc(o.buyerName)} ${esc(o.buyerPhone||'')}</div>
