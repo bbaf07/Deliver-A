@@ -17,6 +17,8 @@ DOCS = {
  "05_Plan_du_projet.docx": ("Plan du projet", "Phases, livrables, calendrier, équipe, risques et suivi"),
  "06_Conception_v2.docx": ("Conception v2", "Approche Supabase et site installable"),
  "07_Plan_de_realisation_v2.docx": ("Plan de réalisation v2", "12 tâches en développement piloté par les tests"),
+ "08_Budget.docx": ("Budget", "Budget 2027 de la petite équipe payée"),
+ "09_Business_plan.docx": ("Business plan", "Revenus, coûts et besoin de financement sur trois ans"),
 }
 
 def shade(cell, hexcolor):
