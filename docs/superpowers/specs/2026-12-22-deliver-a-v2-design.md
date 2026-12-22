@@ -88,7 +88,7 @@ Index sur clés étrangères ; un seul schéma `public` avec RLS partout.
 
 ## 7. Commande, paiement, livraison
 
-**États :** `en_attente → validee → prete → en_livraison → livree`, plus `annulee`.
+**États :** `paiement_en_cours` (paiement en ligne seulement) `→ en_attente → validee → prete → en_livraison → livree`, plus `annulee`.
 Le client ne modifie jamais le statut directement : il appelle des fonctions
 (`valider`, `refuser`, `preparer`, `prendre`, `livrer`) qui vérifient le rôle, la propriété
 et l'état, puis écrivent le changement et son événement dans une seule transaction.
@@ -116,7 +116,7 @@ limite de reversement et l'écart signalé dans le tableau de bord.*
 
 ## 8. Écrans
 
-Les 14 écrans de `maquettes/index.html` servent de référence, avec les ajustements issus
+Les 17 écrans de `maquettes/index.html` (bleu dominant, voir `maquettes/DESIGN.md`) servent de référence, avec les ajustements issus
 de l'étude (paiement à la livraison, adresse enregistrée, économie de données, sonnerie vendeur).
 
 ## 9. Performance et connexion faible
